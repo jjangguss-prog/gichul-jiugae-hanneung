@@ -420,6 +420,11 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
 #splash .sp-chip{margin-top:22px;font-size:15.5px;font-weight:800;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);opacity:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 #splash .sp-chip b{font-size:18px;font-weight:900;margin-left:4px}
 #splash .sp-stat{margin-top:12px;font-size:14.5px;font-weight:700;color:rgba(255,255,255,.86);opacity:0;min-height:1.5em}
+/* 지우개가 올라앉은 뒤 머리 위에 뜨는 말풍선(12-22 PD: 켤 때마다 재미있는 말·힘 나는 말) */
+#splash .sp-say{position:absolute;left:0;top:0;width:max-content;max-width:min(84vw,340px);padding:9px 15px;border-radius:16px;background:#fff;color:#3d2610;
+  font-size:min(4.4vw,17px);font-weight:800;line-height:1.42;letter-spacing:-.01em;text-align:center;word-break:keep-all;white-space:normal;opacity:0;
+  transform-origin:50% 100%;box-shadow:0 8px 22px rgba(30,15,5,.28);will-change:transform;pointer-events:none}
+#splash .sp-say::after{content:"";position:absolute;left:50%;bottom:-6px;width:13px;height:13px;margin-left:-6.5px;background:#fff;transform:rotate(45deg);border-radius:0 0 3px 0}
 #splash .sp-wait{position:absolute;left:0;right:0;bottom:calc(-64px);font-size:13px;color:rgba(255,255,255,.7);opacity:0;transition:opacity .3s}
 #splash .sp-wait.on{opacity:1;animation:spPulse 1.2s ease-in-out infinite}
 @keyframes spPulse{50%{opacity:.35}}
@@ -432,6 +437,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     <div class="sp-line" id="spLine">
       <span class="sp-t" id="spT">기출지우개</span>
       <svg class="sp-scr" id="spScr"></svg>
+      <div class="sp-say" id="spSay"></div>
       <div class="sp-er" id="spEr"><svg viewBox="0 0 96 40"><rect x="2" y="2" width="92" height="36" rx="8" fill="#fff"/><path d="M42 30H94V30A8 8 0 0 1 86 38H42Z" fill="#f3ebe2"/><path d="M10 2H42V38H10A8 8 0 0 1 2 30V10A8 8 0 0 1 10 2Z" fill="#ff6b61"/><rect x="35" y="2" width="7" height="36" fill="#e2544b"/><rect x="50" y="8" width="34" height="4" rx="2" fill="#f9f4ee"/></svg></div>
     </div>
     <div class="sp-sub" id="spSub"><span class="sp-yr"><i id="spHl"></i><b id="spYr">2027</b></span>한능검 심화</div>
@@ -444,16 +450,19 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
 // 켤 때 첫 화면(11-01 PD: "실행할 때마다 그럴싸한 모션그래픽이라도 뜨면 더 자주 들어가고 싶을 것 같아").
 // 낙서(연필 줄·빨간 ✗)를 지우개가 문질러 지우면 '기출지우개'가 드러나고, 지우개는 위로 튀어 올라 앉는다. 이어서 '2027 한능검 심화'(2027에 형광펜, 앱 이름 순서대로),
 // 시험까지 D-day(조금 큰 수에서 줄어들며 멈춤), 연속 공부 날·지운 카드 수. 카드 자료를 다 불러오고 그린 뒤(splashReady) 약 2.4초에 걷힌다.
+// 12-22 PD: 지우개가 올라앉으면 머리 위 말풍선에 재미있는 말·힘 나는 말 한 줄("한국사 개꿀이지 ㅋㅋ", "이걸 하고 있는 당신 인생이 레전드" 같은).
+// 말은 아래 SAY에서 고르고, 새벽·아침·밤·주말·오랜만에 열었을 때·처음 열었을 때·시험 전날과 당일엔 그때 맞는 말이 먼저 나올 수 있다. 최근 40번 띄운 말은 다시 안 고른다(이 기기에만 기억).
+// 점수 예측·하루 분량·연속 기록처럼 불안하게 하는 말은 넣지 않는다(12-22 PD). 읽을 틈이 있게 걷히는 때를 2.4초에서 3.1초로 늦췄다.
 // 누르면 건너뛴다. 동작 줄이기 설정이면 움직임 없이 끝 모습만 잠깐. 자료가 안 오면 6초에 그냥 걷는다.
 (()=>{
   const $=id=>document.getElementById(id), sp=$('splash');
-  const line=$('spLine'), T=$('spT'), scr=$('spScr'), er=$('spEr'), sub=$('spSub'), hl=$('spHl'), yr=$('spYr'), chip=$('spChip'), stat=$('spStat'), wait=$('spWait'), cv=$('spc'), cx=cv.getContext('2d');
+  const line=$('spLine'), T=$('spT'), scr=$('spScr'), er=$('spEr'), sub=$('spSub'), hl=$('spHl'), yr=$('spYr'), chip=$('spChip'), stat=$('spStat'), say=$('spSay'), wait=$('spWait'), cv=$('spc'), cx=cv.getContext('2d');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const meta=document.querySelector('meta[name=theme-color]'); if(meta) meta.content=document.documentElement.dataset.theme==='dark'?'#3d2610':'#8a5a2b';
   const cl=(v,a,b)=>Math.min(b,Math.max(a,v)), P=(a,b,t)=>cl((t-a)/(b-a),0,1), L=(a,b,p)=>a+(b-a)*p;
   const eo=p=>1-Math.pow(1-p,3), eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, eb=p=>1+2.7*Math.pow(p-1,3)+1.7*Math.pow(p-1,2);
-  const TL={enter:[300,560], rub:[560,1320], hop:[1320,1640], sub:[1260,1660], hl:[1560,1860], chip:[1640,1980], cnt:[1680,2200], stat:[1880,2220], end:2400};
-  let t0=performance.now(), prev=0, ready=false, out=false, info=null, shown='', front=0, lastX=null, M=null, paths=[], parts=[], glyphs=[], dpr=1, VW=0, VH=0;
+  const TL={enter:[300,560], rub:[560,1320], hop:[1320,1640], sub:[1260,1660], hl:[1560,1860], chip:[1640,1980], cnt:[1680,2200], stat:[1880,2220], say:[1700,2020], end:3100};
+  let t0=performance.now(), prev=0, ready=false, out=false, info=null, said='', shown='', front=0, lastX=null, M=null, paths=[], parts=[], glyphs=[], dpr=1, VW=0, VH=0;
   function measure(){
     VW=innerWidth; VH=innerHeight; dpr=Math.min(devicePixelRatio||1,2.5); cv.width=VW*dpr; cv.height=VH*dpr;
     const l=line.getBoundingClientRect(), t=T.getBoundingClientRect(), s=scr.getBoundingClientRect();
@@ -483,6 +492,52 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     parts=parts.filter(p=>(p.life+=dt)<p.max);
     for(const p of parts){ p.vy+=900*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; cx.fillStyle=`rgba(${p.c},${(1-p.life/p.max).toFixed(3)})`; cx.fillRect(p.x,p.y,p.s,p.s*.8); }
   }
+  const SAY=[
+    '한국사 개꿀이지 ㅋㅋ','이걸 하고 있는 당신 인생이 레전드','역사는 반복된다. 이 카드도 반복된다','기출은 돌고 돈다. 진짜로',
+    '시험장에서 "어 이거 봤는데" 할 예정','"어 이거 봤는데" 모먼트 적립 중','다 지우면 끝. 이름부터 지우개','합격하면 이 앱 지워도 됨. 지우개니까 ㅋㅋ',
+    '이순신: 신에게는 아직 카드가 남아 있사옵니다','궁예: 누가 지금 포기 소리를 내었어?','궁예: 관심법으로 보니 너 공부 좀 하는구나',
+    '세종대왕: 오, 좀 하는데?','세종대왕: 집현전 특채 고려해 보겠다','세종대왕이 한글 만들어 준 덕에 이 카드 읽는 중','정조: 규장각에 자리 하나 비워 둘게',
+    '단군 할아버지 흐뭇하게 보는 중','장영실도 관노 출신이었다. 시작이 어디든 상관없음','태조 왕건도 처음엔 궁예 밑에서 일했다',
+    '김정호는 대동여지도를, 당신은 머릿속 지도를 그리는 중','팔만대장경 새기듯 한 장씩','무령왕릉처럼 묻어 둔 기억, 시험장에서 발굴됨',
+    '조선왕조실록 한 줄 추가: 오늘 이 사람 한국사 공부함','사관 왈: 이 사람 오늘 공부함','흥선대원군도 이 앱은 못 막음',
+    '이 성실함이면 조선 시대 장원 급제','과거 시험보다 백 배 쉬움. 붓도 필요 없음','조선 선비: 우린 붓으로 했는데 넌 폰으로 하네',
+    '이 끈기, 보물 지정 각','국가유산청: 이 끈기 등록하겠습니다','첨성대처럼 버티는 중. 천 년 넘게 서 있는 그거','석굴암 부처님도 미소로 응원 중',
+    '사극 본 게 드디어 쓸모 있어짐 ㅋㅋ','한국사, 알고 보면 막장 드라마. 재밌을 수밖에','왕자의 난, 무신정변… 웬만한 드라마보다 셈',
+    '구석기부터 현대까지, 지금 시간 여행 중','지금 이 순간도 언젠가는 역사','한국사 5천 년, 시험엔 50문제','빈출은 정해져 있다. 그거 지금 보는 중',
+    '기출은 배신하지 않는다','태정태세문단세, 이제 랩처럼 나오지?','오늘의 운세: 아는 카드 많이 나옴','오늘의 운세: 기출 적중',
+    '이 정도면 걸어 다니는 국사편찬위원회','갓생 인증: 한국사 앱 켬','역사 덕후의 길에 오신 걸 환영합니다','공부는 엉덩이로 한다? 이건 손가락으로 함',
+    '누워서 해도 됨. 공부는 공부임','지하철에서 한국사 보는 사람, 좀 멋짐','광개토대왕처럼 영토 확장 중. 지식 영토','서희는 말로 강동 6주를, 당신은 카드로 점수를',
+    '을지문덕: 공은 이미 높으니 그만해도 된다… 근데 한 장만 더?','직지처럼 오래 남게 기억 인쇄 중','고려청자처럼 은은하게 빛나는 중',
+    '고인돌 드는 힘으로 카드 한 장 넘기기','화랑도 이렇게 꾸준하진 않았을 듯 ㅋㅋ','조선 500년 버틴 비결은 꾸준함. 당신한테도 있음',
+    '한 장 넘길 때마다 자존감 +1','자존감 충전 중… 띵동, 완충','앱을 연 것부터 이미 성실함 인증','불안한 건 성실해서 그런 거야',
+    '불안한 채로 한 장 하면 그게 실력','걱정은 지우개로 지우고 카드만 남기자','모르는 카드? 지금 알게 되면 됨','틀린 카드는 시험 전에 찾은 보물',
+    '틀려도 괜찮아. 틀린 카드는 또 와','까먹는 건 정상. 그래서 또 보여 줌','본 카드는 안 사라짐. 쌓이기만 함','한 장만 보고 닫아도 됨. 진짜로',
+    '다 맞힐 필요 없음. 2급은 70점이면 됨','모르는 문제 나오면? 다른 데서 맞히면 됨','어제 본 카드가 오늘 기억나면 그게 실력','뇌는 반복을 좋아해. 이 앱도',
+    '레전드는 원래 조용히 쌓인다','당신의 꾸준함, 국보급','남들 쉴 때 한국사 켰다고? 레전드','천천히 해도 됨. 역사는 안 도망감 ㅋㅋ','지금 잘하고 있는 거 맞음',
+    '시험장 들어갈 때 이 카드들도 다 같이 들어감','당신 머릿속에 한국사 5천 년 입주 중','머릿속 연표 한 칸 채우는 중',
+    '정약용: 나는 유배지에서도 공부했다. 너는 침대에서 하네 ㅋㅋ','오만 원권 신사임당이 응원 중','지갑 속 세종대왕, 이황, 이이까지 다 응원 중',
+    '이성계는 위화도에서 돌아섰지만 당신은 직진','원효는 해골물 마시고 깨달았다. 당신은 카드 보고 깨닫는 중','열여덟 살 최치원도 당나라 시험 붙었다. 다음은 당신',
+    '시험이 원망스러우면 광종 탓 ㅋㅋ (과거제 만든 왕)','혜초는 인도까지 다녀왔다. 카드 한 장쯤이야','동의보감 처방: 불안할 땐 카드 한 장',
+    '한능검 공부하다 보면 가 보고 싶은 데가 늘어남','경주 가면 아는 척 가능해짐 ㅋㅋ','박물관 가면 설명 안 읽어도 아는 사람 되는 중',
+    '사극 보다가 "저거 틀렸는데" 할 수 있게 됨','실학자처럼 실용적으로, 나오는 것만'];
+  function pick(I){
+    const now=new Date(), h=now.getHours(), wk=now.getDay(), G=[];
+    if(I.exam) G.push([1,['오늘 시험! 본 카드 전부 당신 편','오늘 시험! 아는 것부터 차근차근','오늘 시험! 여기까지 온 것부터 레전드']]);
+    else if(I.d===1) G.push([.8,['내일 시험! 아는 거 한 번 훑고 푹 자기','내일 시험! 본 카드는 이미 머릿속에 있음']]);
+    if(!I.seen) G.push([.5,['첫 카드부터 역사 시작','한국사 개꿀이지 ㅋㅋ 일단 한 장만','첫 장 넘기는 순간 당신도 역사의 일부']]);
+    else if(I.gap>=3) G.push([.6,['다시 왔네! 본 카드는 그대로 기다리고 있었음','다시 연 거, 제일 어려운 거 해낸 거임','돌아온 거 환영. 쌓은 건 하나도 안 사라졌음']]);
+    if(h<5) G.push([.4,['이 시간에 한국사? 진짜 레전드 맞네','졸리면 자도 됨. 본 카드는 그대로 있음','새벽에 켠 성실함, 실록에 남김']]);
+    else if(h<9) G.push([.3,['아침부터 한국사, 하루 시작부터 레전드','출근길 한국사 = 갓생']]);
+    else if(h>=22) G.push([.3,['자기 전에 본 건 자는 동안 정리된대','꿈에 세종대왕 나오면 인사 전해 줘']]);
+    if(wk===0||wk===6) G.push([.2,['주말에 한국사 켠 사람, 이미 레전드','주말에도 켰다고? 국보급 성실함']]);
+    if(I.seen>=50) G.push([.2,[`카드 ${I.seen.toLocaleString()}장 본 뇌, 이미 업그레이드됨`].concat(I.del>=10?[`외워서 지운 카드 ${I.del.toLocaleString()}장. 그만큼 시험지가 쉬워짐`]:[])]);
+    let rec=[]; try{ rec=JSON.parse(localStorage.getItem('jiugaehk-quip')||'[]'); if(!Array.isArray(rec)) rec=[]; }catch(e){}
+    let from=null; for(const [pr,L] of G){ const c=L.filter(s=>!rec.includes(s)); if(c.length&&Math.random()<pr){ from=c; break; } } // 그때 맞는 말도 최근에 다 띄웠으면 넘어간다
+    if(!from){ const c=SAY.filter(s=>!rec.includes(s)); from=c.length?c:SAY; }
+    const s=from[Math.random()*from.length|0];
+    rec.push(s); try{ localStorage.setItem('jiugaehk-quip',JSON.stringify(rec.slice(-40))); }catch(e){}
+    return s;
+  }
   function getInfo(){
     try{ if(typeof splashInfo==='function') return splashInfo(); }catch(e){}
     return {name:'82회', d:Math.max(0,Math.ceil((new Date('2027-02-13T00:00:00+09:00')-new Date())/86400000)), streak:0, del:0};
@@ -497,7 +552,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     else if(t<TL.enter[1]){ const p=eo(P(...TL.enter,t)); x=L(-W*.42,0,p); y=L(mid-M.H*.9,mid,p); r=L(-40,-16,p); o=Math.min(1,p*3); }
     else if(t<TL.rub[1]){ const p=P(...TL.rub,t); x=cl(W*eio(p)+Math.sin(p*Math.PI*8)*W*.07*(1-p*.5),0,W); y=mid+Math.sin(p*Math.PI*16)*M.H*.035; r=-16+Math.sin(p*Math.PI*8+.5)*7; }
     else if(t<TL.hop[1]){ const p=P(...TL.hop,t), e=eio(p); x=L(W,W/2,e); y=L(mid,top,e)-Math.sin(p*Math.PI)*M.H*.55; r=L(-16,-380,e); s=L(1,.78,e); }
-    else { x=W/2; y=top+Math.sin((t-TL.hop[1])/420)*2.5; r=-20; s=.78; }
+    else { x=W/2; y=top+Math.sin((t-TL.hop[1])/420)*2.5; r=-20+(t>=TL.say[0]&&t<TL.say[1]?Math.sin((t-TL.say[0])/45)*7*(1-P(...TL.say,t)):0); s=.78; }
     if(t>=TL.enter[1]&&t<TL.rub[1]){ front=Math.max(front,x); if(lastX!=null){ const dx=Math.abs(x-lastX); if(dx>.5) crumbs(M.lx+x, M.ly+mid+M.eh*.32, Math.min(6,dx*.22|0)+(Math.random()<dx*.2?1:0)); } lastX=x; }
     if(t>=TL.rub[1]) front=1e5;
     er.style.opacity=o; er.style.transform=`translate(${x-M.ew/2}px,${y-M.eh/2}px) rotate(${r}deg) scale(${s})`;
@@ -511,8 +566,13 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
       chip.style.opacity=Math.min(1,pc*1.6); chip.style.transform=`scale(${L(.86,1,eb(pc))})`; if(h!==shown){ chip.innerHTML=h; shown=h; }
       const pt=eo(P(...TL.stat,t)); stat.style.opacity=pt; stat.style.transform=`translateY(${(1-pt)*8}px)`;
     }
+    if(t>=TL.say[0]&&info){
+      if(!said){ try{ said=pick(info); }catch(e){ said='한국사 개꿀이지 ㅋㅋ'; } say.textContent=said; }
+      const pq=P(...TL.say,t), sw=say.offsetWidth, sh=say.offsetHeight, bx=cl(M.lx+x-sw/2,8,Math.max(8,VW-8-sw))-M.lx;
+      say.style.opacity=Math.min(1,pq*2.2); say.style.transform=`translate(${bx}px,${y-M.eh*s/2-12-sh}px) scale(${L(.55,1,eb(pq))})`;
+    }
     draw(t,dt);
-    if(!out){ if(ready&&real>=(reduce?600:TL.end)) exit(); else if(real>=6000) exit(); else if(real>=TL.end+500) wait.classList.add('on'); }
+    if(!out){ if(ready&&real>=(reduce?1800:TL.end)) exit(); else if(real>=6000) exit(); else if(real>=TL.end+500) wait.classList.add('on'); }
     requestAnimationFrame(frame);
   }
   window.splashReady=()=>{ ready=true; };
@@ -894,8 +954,9 @@ function splashInfo(){
   const dd=allDaily(), n=d=>{ const v=dd[d]||{}; return (v.new||0)+(v.rev||0); };
   let d=today(), streak=0; if(!n(d)) d=addDays(d,-1);
   while(n(d)>0){ streak++; d=addDays(d,-1); }
-  const V=Object.values(S.cards).filter(Boolean);
-  return {name:EXAM_NAME, d:daysLeft(), streak, seen:V.filter(s=>s.seen||s.st).length, del:V.filter(s=>s.st===2||s.w).length};
+  const V=Object.values(S.cards).filter(Boolean), last=Object.keys(dd).filter(k=>n(k)>0).sort().pop();
+  const gap=last?Math.round((dayMs(today())-dayMs(last))/86400000):null; // 마지막으로 공부한 날에서 며칠(말풍선이 '다시 왔네'를 고를 때만 씀)
+  return {name:EXAM_NAME, d:daysLeft(), exam:today()===EXAM_DAY, gap, streak, seen:V.filter(s=>s.seen||s.st).length, del:V.filter(s=>s.st===2||s.w).length};
 }
 function header(){
   const p=passInfo();
