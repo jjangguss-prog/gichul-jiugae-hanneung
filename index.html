@@ -443,7 +443,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     <div class="sp-sub" id="spSub"><span class="sp-yr"><i id="spHl"></i><b id="spYr">2027</b></span>한능검 심화</div>
     <div class="sp-chip" id="spChip"></div>
     <div class="sp-stat" id="spStat"></div>
-    <div class="sp-wait" id="spWait">카드 불러오는 중…</div>
+    <div class="sp-wait" id="spWait">문제 불러오는 중…</div>
   </div>
 </div>
 <script>
@@ -451,7 +451,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
 // 낙서(연필 줄·빨간 ✗)를 지우개가 문질러 지우면 '기출지우개'가 드러나고, 지우개는 위로 튀어 올라 앉는다. 이어서 '2027 한능검 심화'(2027에 형광펜, 앱 이름 순서대로),
 // 시험까지 D-day(조금 큰 수에서 줄어들며 멈춤), 연속 공부 날·지운 카드 수. 카드 자료를 다 불러오고 그린 뒤(splashReady) 약 2.4초에 걷힌다.
 // 12-22 PD: 지우개가 올라앉으면 머리 위 말풍선에 재미있는 말·힘 나는 말 한 줄("한국사 개꿀이지 ㅋㅋ", "이걸 하고 있는 당신 인생이 레전드" 같은).
-// 말은 아래 SAY에서 고르고, 새벽·아침·밤·주말·오랜만에 열었을 때·처음 열었을 때·시험 전날과 당일엔 그때 맞는 말이 먼저 나올 수 있다. 최근 40번 띄운 말은 다시 안 고른다(이 기기에만 기억).
+// 말은 아래 SAY에서 고르고(12-25 PD: 노잼·슬롭 줄 빼고 76줄, '카드' 말 대신 문제·기출), 새벽·아침·밤·주말·오랜만에 열었을 때·처음 열었을 때·시험 전날과 당일엔 그때 맞는 말이 먼저 나올 수 있다. 최근 40번 띄운 말은 다시 안 고른다(이 기기에만 기억).
 // 점수 예측·하루 분량·연속 기록처럼 불안하게 하는 말은 넣지 않는다(12-22 PD). 읽을 틈이 있게 걷히는 때를 2.4초에서 3.1초로 늦췄다.
 // 누르면 건너뛴다. 동작 줄이기 설정이면 움직임 없이 끝 모습만 잠깐. 자료가 안 오면 6초에 그냥 걷는다.
 (()=>{
@@ -493,45 +493,36 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     for(const p of parts){ p.vy+=900*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; cx.fillStyle=`rgba(${p.c},${(1-p.life/p.max).toFixed(3)})`; cx.fillRect(p.x,p.y,p.s,p.s*.8); }
   }
   const SAY=[
-    '한국사 개꿀이지 ㅋㅋ','이걸 하고 있는 당신 인생이 레전드','역사는 반복된다. 이 카드도 반복된다','기출은 돌고 돈다. 진짜로',
-    '시험장에서 "어 이거 봤는데" 할 예정','"어 이거 봤는데" 모먼트 적립 중','다 지우면 끝. 이름부터 지우개','합격하면 이 앱 지워도 됨. 지우개니까 ㅋㅋ',
-    '이순신: 신에게는 아직 카드가 남아 있사옵니다','궁예: 누가 지금 포기 소리를 내었어?','궁예: 관심법으로 보니 너 공부 좀 하는구나',
-    '세종대왕: 오, 좀 하는데?','세종대왕: 집현전 특채 고려해 보겠다','세종대왕이 한글 만들어 준 덕에 이 카드 읽는 중','정조: 규장각에 자리 하나 비워 둘게',
-    '단군 할아버지 흐뭇하게 보는 중','장영실도 관노 출신이었다. 시작이 어디든 상관없음','태조 왕건도 처음엔 궁예 밑에서 일했다',
-    '김정호는 대동여지도를, 당신은 머릿속 지도를 그리는 중','팔만대장경 새기듯 한 장씩','무령왕릉처럼 묻어 둔 기억, 시험장에서 발굴됨',
-    '조선왕조실록 한 줄 추가: 오늘 이 사람 한국사 공부함','사관 왈: 이 사람 오늘 공부함','흥선대원군도 이 앱은 못 막음',
-    '이 성실함이면 조선 시대 장원 급제','과거 시험보다 백 배 쉬움. 붓도 필요 없음','조선 선비: 우린 붓으로 했는데 넌 폰으로 하네',
-    '이 끈기, 보물 지정 각','국가유산청: 이 끈기 등록하겠습니다','첨성대처럼 버티는 중. 천 년 넘게 서 있는 그거','석굴암 부처님도 미소로 응원 중',
-    '사극 본 게 드디어 쓸모 있어짐 ㅋㅋ','한국사, 알고 보면 막장 드라마. 재밌을 수밖에','왕자의 난, 무신정변… 웬만한 드라마보다 셈',
-    '구석기부터 현대까지, 지금 시간 여행 중','지금 이 순간도 언젠가는 역사','한국사 5천 년, 시험엔 50문제','빈출은 정해져 있다. 그거 지금 보는 중',
-    '기출은 배신하지 않는다','태정태세문단세, 이제 랩처럼 나오지?','오늘의 운세: 아는 카드 많이 나옴','오늘의 운세: 기출 적중',
-    '이 정도면 걸어 다니는 국사편찬위원회','갓생 인증: 한국사 앱 켬','역사 덕후의 길에 오신 걸 환영합니다','공부는 엉덩이로 한다? 이건 손가락으로 함',
-    '누워서 해도 됨. 공부는 공부임','지하철에서 한국사 보는 사람, 좀 멋짐','광개토대왕처럼 영토 확장 중. 지식 영토','서희는 말로 강동 6주를, 당신은 카드로 점수를',
-    '을지문덕: 공은 이미 높으니 그만해도 된다… 근데 한 장만 더?','직지처럼 오래 남게 기억 인쇄 중','고려청자처럼 은은하게 빛나는 중',
-    '고인돌 드는 힘으로 카드 한 장 넘기기','화랑도 이렇게 꾸준하진 않았을 듯 ㅋㅋ','조선 500년 버틴 비결은 꾸준함. 당신한테도 있음',
-    '한 장 넘길 때마다 자존감 +1','자존감 충전 중… 띵동, 완충','앱을 연 것부터 이미 성실함 인증','불안한 건 성실해서 그런 거야',
-    '불안한 채로 한 장 하면 그게 실력','걱정은 지우개로 지우고 카드만 남기자','모르는 카드? 지금 알게 되면 됨','틀린 카드는 시험 전에 찾은 보물',
-    '틀려도 괜찮아. 틀린 카드는 또 와','까먹는 건 정상. 그래서 또 보여 줌','본 카드는 안 사라짐. 쌓이기만 함','한 장만 보고 닫아도 됨. 진짜로',
-    '다 맞힐 필요 없음. 2급은 70점이면 됨','모르는 문제 나오면? 다른 데서 맞히면 됨','어제 본 카드가 오늘 기억나면 그게 실력','뇌는 반복을 좋아해. 이 앱도',
-    '레전드는 원래 조용히 쌓인다','당신의 꾸준함, 국보급','남들 쉴 때 한국사 켰다고? 레전드','천천히 해도 됨. 역사는 안 도망감 ㅋㅋ','지금 잘하고 있는 거 맞음',
-    '시험장 들어갈 때 이 카드들도 다 같이 들어감','당신 머릿속에 한국사 5천 년 입주 중','머릿속 연표 한 칸 채우는 중',
-    '정약용: 나는 유배지에서도 공부했다. 너는 침대에서 하네 ㅋㅋ','오만 원권 신사임당이 응원 중','지갑 속 세종대왕, 이황, 이이까지 다 응원 중',
-    '이성계는 위화도에서 돌아섰지만 당신은 직진','원효는 해골물 마시고 깨달았다. 당신은 카드 보고 깨닫는 중','열여덟 살 최치원도 당나라 시험 붙었다. 다음은 당신',
-    '시험이 원망스러우면 광종 탓 ㅋㅋ (과거제 만든 왕)','혜초는 인도까지 다녀왔다. 카드 한 장쯤이야','동의보감 처방: 불안할 땐 카드 한 장',
-    '한능검 공부하다 보면 가 보고 싶은 데가 늘어남','경주 가면 아는 척 가능해짐 ㅋㅋ','박물관 가면 설명 안 읽어도 아는 사람 되는 중',
-    '사극 보다가 "저거 틀렸는데" 할 수 있게 됨','실학자처럼 실용적으로, 나오는 것만',
-    '이순신: 나의 공부를 적에게 알리지 말라','이순신: 죽고자 하면 살 것이요… 아니 그냥 카드 넘기면 됨 ㅋㅋ','궁예: 관심법으로 보니 오늘 공부할 상이로다','궁예: 네 머릿속을 보니… 이미 꽤 들어 있구나','세종대왕: 내 이를 어엿비 너겨 카드 3천 장을 맹가노니','세종대왕: 나도 고기 먹으면서 했다. 밥은 챙겨 먹어라','이방원: 이런들 어떠하리 저런들 어떠하리, 한 장만 보면 어떠하리','정몽주: 이 몸이 틀리고 틀려 일백 번 고쳐 틀려도… 결국 외운다','황희 정승: 네 말도 옳고 네 말도 옳다… 는 시험에선 안 통함 ㅋㅋ','최영: 황금 보기를 돌같이, 카드 보기를 황금같이','안중근 의사: 하루라도 책을 읽지 않으면 입안에 가시가 돋는다','단군: 홍익인간. 널리 사람을 이롭게 하라… 일단 너부터','곰은 쑥과 마늘로 버텨 사람이 됐다. 당신은 카드로 버텨 합격자 되는 중','박혁거세도 알에서 시작했다. 시작은 원래 작음','흥선대원군: 척화비는 세워도 이 카드는 받아들인다','정조: 나도 편지에 "뒤죽박죽"이라 썼다. 머릿속 뒤죽박죽이어도 괜찮다','장수왕: 80년 가까이 다스린 비결? 꾸준함','진흥왕: 가는 곳마다 비석 세웠다. 너는 열 때마다 카드 한 장','선덕여왕: 그림만 보고 향기 없는 꽃을 알았다. 너는 사진만 보고 유물을 아는 중','연산군: 한글 금지령까지 내렸는데… 이 카드는 못 막겠네','원효: 일체유심조. 불안도 마음이 만든 것'];
+    '한국사 개꿀이지 ㅋㅋ','이걸 하고 있는 당신 인생이 레전드','역사는 반복된다. 기출도 반복된다','시험장에서 "어 이거 봤는데" 할 예정',
+    '합격하면 이 앱 지워도 됨. 지우개니까 ㅋㅋ','이순신: 신에게는 아직 기출이 남아 있사옵니다','이순신: 나의 공부를 적에게 알리지 말라','이순신: 죽고자 하면 살 것이요… 아니 그냥 문제 풀면 됨 ㅋㅋ',
+    '궁예: 누가 지금 포기 소리를 내었어?','궁예: 관심법으로 보니 너 공부 좀 하는구나','궁예: 관심법으로 보니 오늘 공부할 상이로다','궁예: 네 머릿속을 보니… 이미 꽤 들어 있구나',
+    '세종대왕: 오, 좀 하는데?','세종대왕: 집현전 특채 고려해 보겠다','세종대왕: 내 이를 어엿비 너겨 문제 3천 개를 맹가노니','세종대왕: 나도 고기 먹으면서 했다. 밥은 챙겨 먹어라',
+    '세종대왕이 한글 만들어 준 덕에 지금 기출 읽는 중','정조: 규장각에 자리 하나 비워 둘게','정조: 나도 편지에 "뒤죽박죽"이라 썼다. 머릿속 뒤죽박죽이어도 괜찮다','이방원: 이런들 어떠하리 저런들 어떠하리, 한 문제만 풀면 어떠하리',
+    '정몽주: 이 몸이 틀리고 틀려 일백 번 고쳐 틀려도… 결국 외운다','황희 정승: 네 말도 옳고 네 말도 옳다… 는 시험에선 안 통함 ㅋㅋ','최영: 황금 보기를 돌같이, 기출 보기를 황금같이','안중근 의사: 하루라도 기출을 보지 않으면 입 안에 가시가 돋는다',
+    '단군: 홍익인간. 널리 사람을 이롭게 하라… 일단 너부터','흥선대원군: 척화비는 세워도 기출은 받아들인다','진흥왕: 가는 곳마다 비석 세웠다. 너는 열 때마다 한 문제','연산군: 한글 금지령까지 내렸는데… 이 앱은 못 막겠네',
+    '을지문덕: 공은 이미 높으니 그만해도 된다… 근데 한 문제만 더?','정약용: 나는 유배지에서도 공부했다. 너는 침대에서 하네 ㅋㅋ','조선 선비: 우린 붓으로 했는데 넌 폰으로 하네','국가유산청: 이 끈기 등록하겠습니다',
+    '사관 왈: 이 사람 오늘 공부함','박혁거세도 알에서 시작했다. 시작은 원래 작음','이성계는 위화도에서 돌아섰지만 당신은 직진','원효는 해골물 마시고 깨달았다. 당신은 기출 보고 깨닫는 중',
+    '장영실도 관노 출신이었다. 시작이 어디든 상관없음','시험이 원망스러우면 광종 탓 ㅋㅋ (과거제 만든 왕)','지갑 속 세종대왕, 이황, 이이까지 다 응원 중','동의보감 처방: 불안할 땐 기출 한 문제',
+    '광개토대왕처럼 지식 영토 확장 중','무령왕릉처럼 묻어 둔 기억, 시험장에서 발굴됨','사극 본 게 드디어 쓸모 있어짐 ㅋㅋ','사극 보다가 "저거 틀렸는데" 할 수 있게 됨',
+    '왕자의 난, 무신정변… 웬만한 드라마보다 셈','한국사 5천 년, 시험엔 50문제','빈출은 정해져 있다. 그거 지금 보는 중','기출은 배신하지 않는다',
+    '태정태세문단세, 이제 랩처럼 나오지?','오늘의 운세: 아는 문제 많이 나옴','이 정도면 걸어 다니는 국사편찬위원회','갓생 인증: 한국사 앱 켬',
+    '공부는 엉덩이로 한다? 이건 손가락으로 함','누워서 해도 됨. 공부는 공부임','지하철에서 한국사 보는 사람, 좀 멋짐','경주 가면 아는 척 가능해짐 ㅋㅋ',
+    '당신 머릿속에 한국사 5천 년 입주 중','시험장 들어갈 때 지금 푼 기출도 다 같이 들어감','한 문제 풀 때마다 자존감 +1','자존감 충전 중… 띵동, 완충',
+    '앱을 연 것부터 이미 성실함 인증','불안한 건 성실해서 그런 거야','불안한 채로 한 문제 풀면 그게 실력','모르는 문제? 지금 알게 되면 됨',
+    '틀린 문제는 시험 전에 찾은 보물','틀려도 괜찮아. 틀린 문제는 또 나와','까먹는 건 정상. 그래서 또 보여 줌','푼 문제는 안 사라짐. 쌓이기만 함',
+    '한 문제만 풀고 닫아도 됨. 진짜로','다 맞힐 필요 없음. 2급은 70점이면 됨','모르는 문제 나오면? 다른 데서 맞히면 됨','어제 푼 문제가 오늘 기억나면 그게 실력',
+    '레전드는 원래 조용히 쌓인다','남들 쉴 때 한국사 켰다고? 레전드','천천히 해도 됨. 역사는 안 도망감 ㅋㅋ','지금 잘하고 있는 거 맞음'];
   function pick(I){
     const now=new Date(), h=now.getHours(), wk=now.getDay(), G=[];
-    if(I.exam) G.push([1,['오늘 시험! 본 카드 전부 당신 편','오늘 시험! 아는 것부터 차근차근','오늘 시험! 여기까지 온 것부터 레전드']]);
-    else if(I.d===1) G.push([.8,['내일 시험! 아는 거 한 번 훑고 푹 자기','내일 시험! 본 카드는 이미 머릿속에 있음']]);
-    if(!I.seen) G.push([.5,['첫 카드부터 역사 시작','한국사 개꿀이지 ㅋㅋ 일단 한 장만','첫 장 넘기는 순간 당신도 역사의 일부']]);
-    else if(I.gap>=3) G.push([.6,['다시 왔네! 본 카드는 그대로 기다리고 있었음','다시 연 거, 제일 어려운 거 해낸 거임','돌아온 거 환영. 쌓은 건 하나도 안 사라졌음']]);
-    if(h<5) G.push([.4,['이 시간에 한국사? 진짜 레전드 맞네','졸리면 자도 됨. 본 카드는 그대로 있음','새벽에 켠 성실함, 실록에 남김']]);
+    if(I.exam) G.push([1,['오늘 시험! 지금까지 푼 문제 전부 당신 편','오늘 시험! 아는 것부터 차근차근','오늘 시험! 여기까지 온 것부터 레전드']]);
+    else if(I.d===1) G.push([.8,['내일 시험! 아는 거 한 번 훑고 푹 자기','내일 시험! 푼 문제는 이미 머릿속에 있음']]);
+    if(!I.seen) G.push([.5,['한국사 개꿀이지 ㅋㅋ 일단 한 문제만']]);
+    else if(I.gap>=3) G.push([.6,['다시 왔네! 푼 문제는 그대로 기다리고 있었음','다시 연 거, 제일 어려운 거 해낸 거임','돌아온 거 환영. 쌓은 건 하나도 안 사라졌음']]);
+    if(h<5) G.push([.4,['이 시간에 한국사? 진짜 레전드 맞네','졸리면 자도 됨. 푼 문제는 그대로 있음','새벽에 켠 성실함, 실록에 남김']]);
     else if(h<9) G.push([.3,['아침부터 한국사, 하루 시작부터 레전드','출근길 한국사 = 갓생']]);
     else if(h>=22) G.push([.3,['자기 전에 본 건 자는 동안 정리된대','꿈에 세종대왕 나오면 인사 전해 줘']]);
     if(wk===0||wk===6) G.push([.2,['주말에 한국사 켠 사람, 이미 레전드','주말에도 켰다고? 국보급 성실함']]);
-    if(I.seen>=50) G.push([.2,[`카드 ${I.seen.toLocaleString()}장 본 뇌, 이미 업그레이드됨`].concat(I.del>=10?[`외워서 지운 카드 ${I.del.toLocaleString()}장. 그만큼 시험지가 쉬워짐`]:[])]);
+    if(I.seen>=50) G.push([.2,[`문제 ${I.seen.toLocaleString()}개 푼 뇌, 이미 업그레이드됨`].concat(I.del>=10?[`외워서 지운 문제 ${I.del.toLocaleString()}개. 그만큼 시험지가 쉬워짐`]:[])]);
     let rec=[]; try{ rec=JSON.parse(localStorage.getItem('jiugaehk-quip')||'[]'); if(!Array.isArray(rec)) rec=[]; }catch(e){}
     let from=null; for(const [pr,L] of G){ const c=L.filter(s=>!rec.includes(s)); if(c.length&&Math.random()<pr){ from=c; break; } } // 그때 맞는 말도 최근에 다 띄웠으면 넘어간다
     if(!from){ const c=SAY.filter(s=>!rec.includes(s)); from=c.length?c:SAY; }
@@ -562,7 +553,7 @@ mark.tk{background:linear-gradient(transparent 40%,#fff3a3 40%,#fff3a3 92%,trans
     const ps=eo(P(...TL.sub,t)); sub.style.opacity=ps; sub.style.transform=`translateY(${(1-ps)*14}px)`;
     const ph=eo(P(...TL.hl,t)); hl.style.transform=`scaleX(${ph})`; yr.style.color=ph>.45?'#0f3a2b':'';
     if(t>=TL.chip[0]){
-      if(!info){ info=getInfo(); const a=[]; if(info.seen) a.push(`지금까지 ${info.seen.toLocaleString()}장`); if(info.del) a.push(`외워서 지운 카드 ${info.del.toLocaleString()}장`); stat.textContent=a.length?a.join(' · '):'한 장부터 시작하면 됩니다'; }
+      if(!info){ info=getInfo(); const a=[]; if(info.seen) a.push(`지금까지 ${info.seen.toLocaleString()}문제`); if(info.del) a.push(`외워서 지운 문제 ${info.del.toLocaleString()}개`); stat.textContent=a.length?a.join(' · '):'한 문제부터 시작하면 됩니다'; }
       const pc=P(...TL.chip,t), n=Math.round(L(info.d+45,info.d,eo(P(...TL.cnt,t)))), h=info.d>0?`${info.name}까지<b>D-${n}</b>`:`${info.name} 시험 날`;
       chip.style.opacity=Math.min(1,pc*1.6); chip.style.transform=`scale(${L(.86,1,eb(pc))})`; if(h!==shown){ chip.innerHTML=h; shown=h; }
       const pt=eo(P(...TL.stat,t)); stat.style.opacity=pt; stat.style.transform=`translateY(${(1-pt)*8}px)`;
@@ -910,7 +901,7 @@ function focusSubj(fb,G){
   const low=x=>G[x].n.findIndex((v,g)=>v&&g<=G[x].tier), cand=SUBJ_ORDER.filter(x=>fb[x]);
   const n=cand.sort((a,b)=>low(a)-low(b)||SUBJ_ORDER.indexOf(a)-SUBJ_ORDER.indexOf(b))[0]||'';
   if(n!==f||(S.focusUser&&!fb[f])){
-    if(f&&n&&n!==f) S.notice=(S.notice?S.notice+' ':'')+(fb[f]?`새 카드는 이제 ${SUBJ[n]}에서 나옵니다(과목 순서: 한국사). 다른 과목은 맨 위 과목 표를 누르면 바뀝니다.`:`✓ ${SUBJ[f]}에서 지금 열린 새 카드를 다 봤습니다. 이제 새 카드는 ${SUBJ[n]} ${GNAME[low(n)]}에서 나옵니다.`);
+    if(f&&n&&n!==f) S.notice=(S.notice?S.notice+' ':'')+(fb[f]?`새 문제는 이제 ${SUBJ[n]}에서 나옵니다(과목 순서: 한국사). 다른 과목은 맨 위 과목 표를 누르면 바뀝니다.`:`✓ ${SUBJ[f]}에서 지금 열린 새 문제를 다 풀었습니다. 이제 새 문제는 ${SUBJ[n]} ${GNAME[low(n)]}에서 나옵니다.`);
     S.focus=n; S.focusUser=0; save();
   }
   return n;
@@ -1011,27 +1002,27 @@ function gains(){
 function cheerLine(G){
   const L=[
     '합격선은 70점입니다. 50문항 가운데 열다섯 문항쯤은 틀려도 2급이 나옵니다.',
-    `지난 시험을 한 회씩 빼고 되짚어 보니, 그 회 정답의 ${COVER}%는 나머지 회 카드에 이미 나온 내용이었습니다. 지금 보는 카드가 그 내용입니다.`,
+    `지난 시험을 한 회씩 빼고 되짚어 보니, 그 회 정답의 ${COVER}%는 나머지 회 문제에 이미 나온 내용이었습니다. 지금 푸는 문제가 그 내용입니다.`,
     '70점을 받는 사람도 모르는 문항을 여럿 만납니다. 다 알아야 붙는 시험이 아닙니다.',
-    '처음 보는 카드는 틀려도 됩니다. 해설을 읽고 다음에 맞히면 그게 공부입니다.',
-    '틀린 카드는 시험장에서 틀릴 뻔한 것을 미리 찾아낸 것입니다.',
-    '한 장을 보든 백 장을 보든 본 것은 그대로 남습니다. 오늘은 할 수 있는 만큼만 하면 됩니다.',
+    '처음 보는 문제는 틀려도 됩니다. 해설을 읽고 다음에 맞히면 그게 공부입니다.',
+    '틀린 문제는 시험장에서 틀릴 뻔한 것을 미리 찾아낸 것입니다.',
+    '한 문제를 풀든 백 문제를 풀든 푼 것은 그대로 남습니다. 오늘은 할 수 있는 만큼만 하면 됩니다.',
   ];
-  if(G.first) L.push(`처음 보는 카드인데 해설 없이 맞힌 것이 ${G.first.toLocaleString()}장입니다. 이미 알고 있던 것도 많습니다.`);
-  if(G.del) L.push(`외워서 지운 카드 ${G.del.toLocaleString()}장은 모두 서로 다른 날 세 번씩 맞힌 카드입니다.`);
+  if(G.first) L.push(`처음 보는 문제인데 해설 없이 맞힌 것이 ${G.first.toLocaleString()}개입니다. 이미 알고 있던 것도 많습니다.`);
+  if(G.del) L.push(`외워서 지운 문제 ${G.del.toLocaleString()}개는 모두 서로 다른 날 세 번씩 맞힌 문제입니다.`);
   if(G.days>=2) L.push(`공부한 날이 ${G.days}일입니다. 쉬는 날이 있어도 줄지 않습니다.`);
-  if(G.qdone) L.push(`기출 문항 ${G.qdone.toLocaleString()}개는 그 문항 카드를 모두 맞혀 봤습니다.`);
+  if(G.qdone) L.push(`기출 문항 ${G.qdone.toLocaleString()}개는 그 문항에서 나온 문제를 모두 맞혀 봤습니다.`);
   return L[Math.floor(Math.random()*L.length)];
 }
 function gainHtml(){
   const G=gains();
-  if(!G.seen) return `<div class="card gain"><b style="font-size:18px">지금까지 쌓은 것</b><p class="muted" style="margin:6px 0 0">카드를 한 장 볼 때마다 여기에 쌓입니다. 줄어드는 수는 없습니다.</p><p class="cheer">${cheerLine(G)}</p></div>`;
+  if(!G.seen) return `<div class="card gain"><b style="font-size:18px">지금까지 쌓은 것</b><p class="muted" style="margin:6px 0 0">문제를 하나 풀 때마다 여기에 쌓입니다. 줄어드는 수는 없습니다.</p><p class="cheer">${cheerLine(G)}</p></div>`;
   return `<div class="card gain">
-    <div class="row"><b style="font-size:18px">지금까지 쌓은 것</b>${G.today?`<span class="muted">오늘 ${G.today.toLocaleString()}장 봄</span>`:''}</div>
+    <div class="row"><b style="font-size:18px">지금까지 쌓은 것</b>${G.today?`<span class="muted">오늘 ${G.today.toLocaleString()}문제</span>`:''}</div>
     <div class="stat s4">
-      <div><b>${G.seen.toLocaleString()}</b><span>본 카드</span></div>
+      <div><b>${G.seen.toLocaleString()}</b><span>푼 문제</span></div>
       <div><b>${G.qdone.toLocaleString()}</b><span>다 맞혀 본<br>기출 문항</span></div>
-      <div><b>${G.del.toLocaleString()}</b><span>외워서<br>지운 카드</span></div>
+      <div><b>${G.del.toLocaleString()}</b><span>외워서<br>지운 문제</span></div>
       <div><b>${G.days.toLocaleString()}</b><span>공부한 날</span></div>
     </div>
     <p class="cheer">${cheerLine(G)}</p>
@@ -1041,19 +1032,19 @@ function gainHtml(){
 function tally(s){ const r=s.res; (s.tally||(s.tally={}))[s.i]={ok:r.r!=='miss'&&r.r!=='revive', r:r.r, first:!!r.first}; cheer(r); }
 function cheer(r){
   const G=gains();
-  if(r.first&&G.seen&&G.seen%100===0) toast(`본 카드 ${G.seen.toLocaleString()}장째입니다`);
-  else if(r.r==='del'&&G.del&&G.del%50===0) toast(`외워서 지운 카드 ${G.del.toLocaleString()}장째입니다`);
+  if(r.first&&G.seen&&G.seen%100===0) toast(`푼 문제 ${G.seen.toLocaleString()}개째입니다`);
+  else if(r.r==='del'&&G.del&&G.del%50===0) toast(`외워서 지운 문제 ${G.del.toLocaleString()}개째입니다`);
 }
 function summaryHtml(s){
   const T=Object.values(s.tally||{}), n=T.length, G=gains();
   const fn=T.filter(x=>x.first).length, fok=T.filter(x=>x.first&&x.ok).length, rk=T.filter(x=>x.ok&&!x.first).length, dl=T.filter(x=>x.r==='del').length, ms=T.filter(x=>!x.ok).length;
   const L=[];
-  if(fok) L.push(`처음 본 카드 ${fn}장 가운데 <b>${fok}장</b>은 해설 없이 맞혔습니다.`); else if(fn) L.push(`처음 본 카드 ${fn}장의 해설을 읽었습니다.`);
-  if(rk) L.push(`전에 본 카드 <b>${rk}장</b>을 기억해 냈습니다.`);
-  if(dl) L.push(`<b>${dl}장</b>은 서로 다른 날 세 번 맞혀서 지웠습니다.`);
-  if(ms) L.push(`틀린 ${ms}장은 시험 전에 찾아낸 카드입니다. 곧 다시 나옵니다.`);
-  return `<div class="verdict ok">${n?`${n}장을 봤습니다`:'다 봤습니다'}</div>${L.length?`<div class="sumL">${L.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
-    <div class="stat"><div><b>${G.seen.toLocaleString()}</b><span>지금까지 본 카드</span></div><div><b>${G.del.toLocaleString()}</b><span>외워서 지운 카드</span></div><div><b>${G.today.toLocaleString()}</b><span>오늘 본 카드</span></div></div>`;
+  if(fok) L.push(`처음 본 문제 ${fn}개 가운데 <b>${fok}개</b>는 해설 없이 맞혔습니다.`); else if(fn) L.push(`처음 본 문제 ${fn}개의 해설을 읽었습니다.`);
+  if(rk) L.push(`전에 푼 문제 <b>${rk}개</b>를 기억해 냈습니다.`);
+  if(dl) L.push(`<b>${dl}개</b>는 서로 다른 날 세 번 맞혀서 지웠습니다.`);
+  if(ms) L.push(`틀린 ${ms}개는 시험 전에 찾아낸 문제입니다. 곧 다시 나옵니다.`);
+  return `<div class="verdict ok">${n?`${n}문제를 풀었습니다`:'다 봤습니다'}</div>${L.length?`<div class="sumL">${L.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+    <div class="stat"><div><b>${G.seen.toLocaleString()}</b><span>지금까지 푼 문제</span></div><div><b>${G.del.toLocaleString()}</b><span>외워서 지운 문제</span></div><div><b>${G.today.toLocaleString()}</b><span>오늘 푼 문제</span></div></div>`;
 }
 // 82회(2027-02-13) 무렵 기념일·새 유산. 지난 12회는 회마다 그해 기념일이나 새로 등재된 유산을 자료로 1~2문항 썼다(12-22 시험지 확인)
 const NEWS=[
@@ -1073,15 +1064,15 @@ function tipsHtml(){
       <li><b>합격선은 70점</b>: 100점 중 30점을 틀려도 2급입니다. 한 문항 평균 2점이니 열다섯 문항쯤 놓쳐도 됩니다. 모르는 문항이 몇 개 나오는 것은 누구에게나 똑같습니다.</li>
       <li><b>시간</b>: 80분에 50문항. 1번부터 끝까지 한 바퀴를 먼저 풉니다. 30초 넘게 막히면 번호에 표시하고 넘어갑니다. 한 바퀴를 60분 안에 끝내고, 남은 시간에 표시한 문항으로 돌아갑니다.</li>
       <li><b>답안지</b>: 한 쪽을 다 풀 때마다 옮겨 적습니다. 끝나기 10분 전에는 다 옮겨 적은 상태로 둡니다.</li>
-      <li><b>(가)부터</b>: 자료에서 단서 낱말 하나(연호, 사건, 인물, 유물)를 찾아 (가)가 어느 시대·누구인지 먼저 정하고 선지를 봅니다. 카드 뒷면 '논점'에서 연습한 그대로입니다.</li>
+      <li><b>(가)부터</b>: 자료에서 단서 낱말 하나(연호, 사건, 인물, 유물)를 찾아 (가)가 어느 시대·누구인지 먼저 정하고 선지를 봅니다. 답한 뒤 나오는 '논점'에서 연습한 그대로입니다.</li>
       <li><b>선지 지우기</b>: 선지마다 어느 시대 일인지 옆에 작게 적고, (가)와 시대가 다른 것부터 지웁니다. 셋만 지워도 둘 중 하나입니다.</li>
       <li><b>순서·사이 문항</b>: 선지 사건의 연도를 여백에 적고 비교합니다. 연도가 안 떠오르면 왕이나 조약의 앞뒤로 비교합니다.</li>
       <li><b>사진 선지</b>: 이름을 몰라도 시대(삼국·고려·조선)만 알면 지울 수 있습니다.</li>
-      <li><b>전날과 당일</b>: 전날엔 새 카드보다 틀린 카드와 연표 연습을 봅니다. 수험표와 신분증만 챙깁니다(컴퓨터용 사인펜과 수정테이프는 시험장에서 주고, 개인 필기구는 못 씁니다). 오전 9시 59분까지 입실, 시험은 10시 30분부터 80분입니다(80회 안내 기준).</li>
+      <li><b>전날과 당일</b>: 전날엔 새 문제보다 틀린 문제와 연표 연습을 봅니다. 수험표와 신분증만 챙깁니다(컴퓨터용 사인펜과 수정테이프는 시험장에서 주고, 개인 필기구는 못 씁니다). 오전 9시 59분까지 입실, 시험은 10시 30분부터 80분입니다(80회 안내 기준).</li>
     </ol></details>
     <details><summary>82회에 나올 만한 소재 (기념일·새 유산)</summary>
       <p class="muted" style="font-size:13px;margin:4px 0">지난 12회는 회마다 그해 기념일(최무선 탄생 700주년, 서울 암사동 유적 발견 100주년, 손기정 우승 90주년 등)이나 새로 등재된 유산을 자료로 한두 문항 썼습니다. 소재만 새것이고 묻는 것은 늘 나오던 사실입니다.</p>
-      ${NEWS.map(([n,re],i)=>{ const k=newsCards(re).length; return `<div class="nw"><span>${n}</span>${k?`<button class="chipbtn" data-news="${i}">카드 ${k}장</button>`:'<span class="muted" style="font-size:12px">카드 없음</span>'}</div>`; }).join('')}
+      ${NEWS.map(([n,re],i)=>{ const k=newsCards(re).length; return `<div class="nw"><span>${n}</span>${k?`<button class="chipbtn" data-news="${i}">문제 ${k}개</button>`:'<span class="muted" style="font-size:12px">문제 없음</span>'}</div>`; }).join('')}
     </details>
   </div>`;
 }
@@ -1096,7 +1087,7 @@ function renderToday(){
   const info=buildQueue(); const t=today(); const d=allDaily()[t];
   const acc=accuracy();
   const pi=passInfo(); if(pi.live&&pi.pass>(S.passMax||1)){ S.notice=(S.notice?S.notice+' ':'')+`🎉 ${pi.pass-1}회독 끝! 이제 ${pi.pass}회독째입니다.`; S.passMax=pi.pass; }
-  { const G=gates(), old=S.gate, cur={}; for(const [k,v] of Object.entries(G)){ cur[k]=v.tier; if(old&&v.tier>(old[k]||0)&&v.n[v.tier]) S.notice=(S.notice?S.notice+' ':'')+`🔓 ${SUBJ[k]} ${v.tier}회독 끝! 이제 ${GNAME[v.tier]} 논점 카드도 새 카드로 나옵니다.`; }
+  { const G=gates(), old=S.gate, cur={}; for(const [k,v] of Object.entries(G)){ cur[k]=v.tier; if(old&&v.tier>(old[k]||0)&&v.n[v.tier]) S.notice=(S.notice?S.notice+' ':'')+`🔓 ${SUBJ[k]} ${v.tier}회독 끝! 이제 ${GNAME[v.tier]} 논점 문제도 새 문제로 나옵니다.`; }
     if(JSON.stringify(cur)!==JSON.stringify(old||null)){ S.gate=cur; save(); } }
   if(S.notice){ NOTE=(NOTE?NOTE+' ':'')+S.notice; delete S.notice; save(); } // 개념서·패턴을 늦게 불러와 다시 그려도 알림이 남게, 공부를 시작할 때까지 띄운다
   main.innerHTML=`${NOTE?`<div class="card note pre" style="margin-top:0">${esc(NOTE)}</div>`:''}
@@ -1105,15 +1096,15 @@ function renderToday(){
   <div class="card">
     <div class="row"><b style="font-size:20px">오늘 ${S.minutes}분</b><span class="muted">${t}</span></div>
     <div class="stat">
-      <div><b>${info.review}</b><span>복습할 카드</span></div>
-      <div><b>${info.fresh}</b><span>새 카드${info.fs?` (${SUBJ[info.fs]} ${['A급','A·B급','전체'][info.gt]})`:''}</span></div>
-      <div><b>${info.deleted}</b><span>지운 카드</span></div>
+      <div><b>${info.review}</b><span>복습할 문제</span></div>
+      <div><b>${info.fresh}</b><span>새 문제${info.fs?` (${SUBJ[info.fs]} ${['A급','A·B급','전체'][info.gt]})`:''}</span></div>
+      <div><b>${info.deleted}</b><span>지운 문제</span></div>
     </div>
-    <p class="muted">오늘 한 것: 새 카드 ${d.new}장, 복습 ${d.rev}장, ${Math.round(d.sec/60)}분</p>
-    ${info.wait?`<p class="muted" style="font-size:13px;margin-top:-4px">오늘 맞힌 카드 ${info.wait}장은 내일부터 복습에 나옵니다(하루에 한 번만 셉니다).</p>`:''}
-    <div class="btns"><button class="btn n" id="start">▶ 시작 (${info.q.length}장)</button></div>
+    <p class="muted">오늘 한 것: 새 문제 ${d.new}개, 복습 ${d.rev}개, ${Math.round(d.sec/60)}분</p>
+    ${info.wait?`<p class="muted" style="font-size:13px;margin-top:-4px">오늘 맞힌 문제 ${info.wait}개는 내일부터 복습에 나옵니다(하루에 한 번만 셉니다).</p>`:''}
+    <div class="btns"><button class="btn n" id="start">▶ 시작 (${info.q.length}문제)</button></div>
     <div class="btns" style="margin-top:8px"><button class="btn n" id="start5">▶ 5문제만</button></div>
-    <p class="muted" style="margin:8px 0 0">5문제만: 복습 2장 + 새 카드 3장. 끝나면 '5문제 더'로 이어 갑니다.</p>
+    <p class="muted" style="margin:8px 0 0">5문제만: 복습 2개 + 새 문제 3개. 끝나면 '5문제 더'로 이어 갑니다.</p>
     <div class="btns" style="margin-top:8px">
       <button class="btn ghost small" data-m="15">15분</button>
       <button class="btn ghost small" data-m="30">30분</button>
@@ -1127,18 +1118,18 @@ function renderToday(){
   <div class="card">
     <b>하는 법</b>
     <ol style="padding-left:18px;margin:6px 0;font-size:15px">
-      <li><b>옳은 말 카드</b>: 문장이 맞으면 <b>O</b>, 틀리면 <b>X</b>. 발문이 '틀린 것은?'이어도 문장 자체만 본다.</li>
-      <li><b>예/아니오 카드</b>(해당하는 것·아닌 것을 묻는 문제): 위에 적힌 질문에 <b>예 / 아니오</b>만 답한다. 발문의 '않는 것'은 신경 쓰지 않는다.</li>
+      <li><b>O/X 문제</b>: 문장이 맞으면 <b>O</b>, 틀리면 <b>X</b>. 발문이 '틀린 것은?'이어도 문장 자체만 본다.</li>
+      <li><b>예/아니오 문제</b>(해당하는 것·아닌 것을 묻는 문제): 위에 적힌 질문에 <b>예 / 아니오</b>만 답한다. 발문의 '않는 것'은 신경 쓰지 않는다.</li>
       <li>근거를 읽고 <b>다음 →</b>. 아는지 모르는지 고를 필요 없다. 이해 안 되면 🤔 버튼을 누르고 넘어간다(내일 다시 나온다).</li>
-      <li>손이 미끄러져 잘못 눌렀으면(O/X·🤔·다음) 카드 맨 위 <b>↶ 되돌리기</b>. 바로 전 선택을 없던 일로 하고, 여러 번 누르면 더 앞으로 간다. 기록·연속 기록에도 안 남는다. PC는 Ctrl+Z.</li>
-      <li><b>서로 다른 날 3번 연속</b> 맞히면 저절로 지워진다. 하루에 한 번만 센다(같은 날 또 맞힌 건 안 친다). 한 번이라도 틀리면 0부터. 카드 위 ●●○가 지금 연속 기록이다.</li>
-      <li>세 번째는 <b>지우기 시험</b>이다. 실전처럼 회색 칠 없이, 이 카드 문장 그대로이거나 논점 자리가 반대인 문장(다른 회차에 실제로 나온 기출, 또는 틀린 기출을 바로잡은 문장)이 나온다. 지어낸 문장은 내지 않는다. 답만 외웠으면 여기서 걸린다. 맞혔어도 답만 외운 것 같으면 뒷면의 <b>↩ 답만 외운 것 같아요</b>로 남긴다.</li>
-      <li>지운 카드는 하루 3장씩 몰래 다시 나온다(이것도 바꾼 문장일 수 있다). 틀리면 되살아난다. 현황 탭에서 지운 카드를 한꺼번에 다시 점검할 수도 있다.</li>
-      <li><b>회독과 등급</b>: 1회독은 A급 논점(${gradeTxt('A')})만 본다. A급을 다 한 번 보면 그 과목 2회독이 되어 B급(${gradeTxt('B')})이 열리고, A급을 두 번·B급을 한 번 보면 3회독이 되어 C급(${gradeTxt('C')})까지 열린다. 지운 카드는 끝난 것으로 친다.</li>
-      <li><b>번호 고르기 카드</b>: 순서 나열·연표·문화유산 그림처럼 O/X로 나눌 수 없는 문제는 번호(①~⑤)를 고르고, 뒷면에서 다섯 선지 해설을 모두 읽는다.</li>
-      <li><b>순서</b>: 새 카드는 선사 시대부터 현대까지 시대 순서로 나온다(A급 논점을 먼저 돌고, 그다음 B급, C급). 문제 그림의 자료를 보고 (가)가 무엇인지 먼저 판별한 다음 선지를 가린다. 뒷면의 논점·핵심 정리·다섯 선지 해설이 교과서 몫이다.</li>
+      <li>손이 미끄러져 잘못 눌렀으면(O/X·🤔·다음) 문제 맨 위 <b>↶ 되돌리기</b>. 바로 전 선택을 없던 일로 하고, 여러 번 누르면 더 앞으로 간다. 기록·연속 기록에도 안 남는다. PC는 Ctrl+Z.</li>
+      <li><b>서로 다른 날 3번 연속</b> 맞히면 저절로 지워진다. 하루에 한 번만 센다(같은 날 또 맞힌 건 안 친다). 한 번이라도 틀리면 0부터. 문제 위 ●●○가 지금 연속 기록이다.</li>
+      <li>세 번째는 <b>지우기 시험</b>이다. 실전처럼 회색 칠 없이, 원래 기출 문장 그대로이거나 논점 자리가 반대인 문장(다른 회차에 실제로 나온 기출, 또는 틀린 기출을 바로잡은 문장)이 나온다. 지어낸 문장은 내지 않는다. 답만 외웠으면 여기서 걸린다. 맞혔어도 답만 외운 것 같으면 답한 뒤 나오는 <b>↩ 답만 외운 것 같아요</b>로 남긴다.</li>
+      <li>지운 문제는 하루 3개씩 몰래 다시 나온다(이것도 바꾼 문장일 수 있다). 틀리면 되살아난다. 현황 탭에서 지운 문제를 한꺼번에 다시 점검할 수도 있다.</li>
+      <li><b>회독과 등급</b>: 1회독은 A급 논점(${gradeTxt('A')})만 본다. A급을 다 한 번 보면 그 과목 2회독이 되어 B급(${gradeTxt('B')})이 열리고, A급을 두 번·B급을 한 번 보면 3회독이 되어 C급(${gradeTxt('C')})까지 열린다. 지운 문제는 끝난 것으로 친다.</li>
+      <li><b>번호 고르기 문제</b>: 순서 나열·연표·문화유산 그림처럼 O/X로 나눌 수 없는 문제는 번호(①~⑤)를 고르고, 답한 뒤 다섯 선지 해설을 모두 읽는다.</li>
+      <li><b>순서</b>: 새 문제는 선사 시대부터 현대까지 시대 순서로 나온다(A급 논점을 먼저 돌고, 그다음 B급, C급). 문제 그림의 자료를 보고 (가)가 무엇인지 먼저 판별한 다음 선지를 가린다. 답한 뒤 나오는 논점·핵심 정리·다섯 선지 해설이 교과서 몫이다.</li>
       <li><b>연표·지역 연습</b>: 시대 하나를 다 보면 그 시대 사건의 앞뒤를 가리는 문제(가장 먼저·가장 나중·(가)와 (나) 사이)가, 맨 끝엔 지역사 문제가 나온다. 모두 기출 선지에 나온 사건으로 만들었다. 순서·사이 문항이 한 회에 7점쯤 나온다.</li>
-      <li><b>지금까지 쌓은 것</b>: 맨 위 카드는 늘기만 하는 수(본 카드, 다 맞혀 본 기출 문항, 외워서 지운 카드, 공부한 날)만 센다. 하루에 몇 장을 채워야 한다는 양은 없다. 할 수 있는 만큼 하고 '그만'을 눌러도 본 것은 그대로 쌓인다.</li>
+      <li><b>지금까지 쌓은 것</b>: 맨 위 칸은 늘기만 하는 수(푼 문제, 다 맞혀 본 기출 문항, 외워서 지운 문제, 공부한 날)만 센다. 하루에 몇 문제를 채워야 한다는 양은 없다. 할 수 있는 만큼 하고 '그만'을 눌러도 본 것은 그대로 쌓인다.</li>
       <li>논점별 보기와 실전(한 과목을 시간 재고 풀기)은 <b>자료</b> 탭에 있다.</li>
     </ol>
   </div>`;
@@ -1151,15 +1142,15 @@ function renderToday(){
 }
 // 오늘 탭 '전체 진도': 몇 회독째인지, 그 회독이 몇 % 됐는지
 function progressHtml(p){
-  if(!p.live) return `<div class="card prog"><div class="big">✂ 전부 지웠습니다</div><p class="muted" style="margin:6px 0 0">지운 카드 검사만 하루 3장씩 나옵니다.</p></div>`;
+  if(!p.live) return `<div class="card prog"><div class="big">✂ 전부 지웠습니다</div><p class="muted" style="margin:6px 0 0">지운 문제 검사만 하루 3개씩 나옵니다.</p></div>`;
   const w=x=>(100*x/(p.sT||1)).toFixed(2)+'%', left=p.sT-p.sDel-p.done;
   // 회독 칸: 지금 회독과 그다음 두 회독. 끝낸 회독은 빼고, 회독이 넘어가면 칸이 한 칸씩 밀린다(4·5·6회독 → 5·6·7회독)
   const chips=[p.pass,p.pass+1,p.pass+2].map(k=>`<span class="${k===p.pass?'on':''}">${k}회독 ${pct(p.at(k))}</span>`).join('');
   return `<div class="card prog">
-    <div class="hd"><span class="ps">전체 진도</span><span class="muted" style="font-size:12px">${p.pass<3?`${p.pass}회독 범위 ${scopeName(p.pass)} ${p.sT.toLocaleString()}장 · `:''}카드 ${p.total.toLocaleString()}장</span></div>
+    <div class="hd"><span class="ps">전체 진도</span><span class="muted" style="font-size:12px">${p.pass<3?`${p.pass}회독 범위 ${scopeName(p.pass)} ${p.sT.toLocaleString()}개 · `:''}문제 ${p.total.toLocaleString()}개</span></div>
     <div class="big">${p.pass}회독째 ${pct(p.pct)}</div>
     <div class="sbar"><i class="d" style="width:${w(p.sDel)}"></i><i class="s" style="width:${w(p.done)}"></i></div>
-    <div class="leg"><span class="d">지움 ${p.sDel}</span><span class="s">${p.pass===1?'본 카드':'이번 회독에 본 카드'} ${p.done}</span><span>${p.pass===1?'안 본 카드':'아직'} ${left}</span></div>
+    <div class="leg"><span class="d">지움 ${p.sDel}</span><span class="s">${p.pass===1?'푼 문제':'이번 회독에 푼 문제'} ${p.done}</span><span>${p.pass===1?'안 푼 문제':'아직'} ${left}</span></div>
     <div class="passes">${chips}</div>
     <div class="muted" style="font-size:12.5px;margin-top:6px">1회독은 <b>A급</b>(${gradeTxt('A')})만, 2회독은 <b>B급</b>(${gradeTxt('B')})까지, 3회독부터 <b>C급</b>(${gradeTxt('C')})도 나옵니다.</div>
     ${subjHtml()}
@@ -1172,10 +1163,10 @@ function subjHtml(){
   const G=gates(), fb=freshBy(G), fs=focusSubj(fb,G), by={};
   for(const c of D.cards){ const k=D.questions[c.q].subject, s=S.cards[c.id], o=by[k]||(by[k]={t:0,del:0,list:[]}); o.t++; const d=!!(s&&s.st===2); if(d) o.del++; o.list.push({g:gi(c), n:seenOf(s), del:d}); }
   return `<div class="subj">${SUBJECTS.map(x=>{ const o=by[x.id];
-    if(!o) return `<div class="sr none"><span class="nm">${x.name}</span><span class="muted">카드 만드는 중</span></div>`;
+    if(!o) return `<div class="sr none"><span class="nm">${x.name}</span><span class="muted">문제 만드는 중</span></div>`;
     const P=passOf(o.list), pass=P.pass, pc=P.pct, tr=G[x.id]?G[x.id].tier:2;
     const on=x.id===fs, can=!on&&fb[x.id], tg=can?`button data-focus="${x.id}"`:'div';
-    return `<${tg} class="sr${on?' on':''}"><span class="nm">${on?'▶ ':''}${x.name}</span><span>${pass?`${pass}회독 ${pct(pc)}`:'다 지움'}</span><span class="muted">${pass&&tr<2?`${['A급만','B급까지'][tr]} · `:''}${on?`새 카드 ${fb[x.id]} · `:''}지움 ${o.del}/${o.t}</span></${can?'button':'div'}>`; }).join('')}</div>`;
+    return `<${tg} class="sr${on?' on':''}"><span class="nm">${on?'▶ ':''}${x.name}</span><span>${pass?`${pass}회독 ${pct(pc)}`:'다 지움'}</span><span class="muted">${pass&&tr<2?`${['A급만','B급까지'][tr]} · `:''}${on?`새 문제 ${fb[x.id]} · `:''}지움 ${o.del}/${o.t}</span></${can?'button':'div'}>`; }).join('')}</div>`;
 }
 // 지금 속도로 새 카드를 언제 다 보나. 새 카드는 '시작' 한 번에 하루 시간(분)만큼 나온다
 function paceHtml(p){
@@ -1183,13 +1174,13 @@ function paceHtml(p){
   const G=gates(), fb=freshBy(G), all=Object.values(fb).reduce((a,b)=>a+b,0), fs=focusSubj(fb,G);
   const locked=Object.values(G).reduce((a,v)=>a+v.n.slice(v.tier+1).reduce((x,y)=>x+y,0),0);
   const empty=SUBJECTS.filter(x=>!D.cards.some(c=>D.questions[c.q].subject===x.id)).map(x=>x.name);
-  const note=`<div class="muted" style="font-size:12.5px;margin-top:2px">새 카드는 ▶ 과목에서만, 복습은 모든 과목에서 나옵니다.${empty.length?` ${empty.join('·')} 카드는 만드는 중이라 들어오면 새 카드가 늘어납니다.`:''}</div>`;
-  if(!all) return `<div class="pace">${locked?`지금 열린 새 카드는 다 봤습니다. 복습으로 회독이 차면 다음 등급 ${locked}장이 열립니다.`:'새 카드는 다 봤습니다. 회독은 복습 카드로 저절로 채워집니다.'}${note}</div>`;
+  const note=`<div class="muted" style="font-size:12.5px;margin-top:2px">새 문제는 ▶ 과목에서만, 복습은 모든 과목에서 나옵니다.${empty.length?` ${empty.join('·')} 문제는 만드는 중이라 들어오면 새 문제가 늘어납니다.`:''}</div>`;
+  if(!all) return `<div class="pace">${locked?`지금 열린 새 문제는 다 풀었습니다. 복습으로 회독이 차면 다음 등급 ${locked}개가 열립니다.`:'새 문제는 다 풀었습니다. 회독은 복습 문제로 저절로 채워집니다.'}${note}</div>`;
   const per=Math.round(S.minutes*1.0), todayLeft=Math.max(0,per-((allDaily()[t]||{}).new||0));
   const fin=rem=>rem<=todayLeft?t:addDays(t,Math.ceil((rem-todayLeft)/per));
   const endAll=fin(all);
   if(endAll>lastDay) return `<div class="pace">${note}</div>`; // 12-22 PD: 하루 분량을 다그치지 않게, 시험 뒤로 넘어가는 날짜는 띄우지 않는다
-  return `<div class="pace">하루 새 카드 ${per}장이면 ${fs?`${SUBJ[fs]} <b>${mdw(fin(fb[fs]))}</b> · `:''}지금 열린 새 카드 전부 <b>${mdw(endAll)}</b>${endAll<=lastDay?' · 시험 전 ✓':''}${note}</div>`;
+  return `<div class="pace">하루 새 문제 ${per}개면 ${fs?`${SUBJ[fs]} <b>${mdw(fin(fb[fs]))}</b> · `:''}지금 열린 새 문제 전부 <b>${mdw(endAll)}</b>${endAll<=lastDay?' · 시험 전 ✓':''}${note}</div>`;
 }
 function accuracy(){
   const res={};
@@ -1209,7 +1200,7 @@ function accuracy(){
 // 예상 점수(k='score')·판단 정확도(k='acc') 표: 네 과목과 평균. 과락(40 미만)은 빨갛게
 function scoreHtml(acc,k){
   const u=k==='acc'?'%':'', av=acc.all[k], ok=k==='score'&&acc.pass;
-  return `<div class="stat s5" style="margin-top:8px">${SUBJECTS.map(x=>{ const a=acc[x.id]; return `<div><b${k==='score'&&a.n&&a.score<70?' style="color:var(--x)"':''}>${a.n?a[k]+u:'-'}</b><span>${x.name}${a.n?` (${a.n}장)`:''}</span></div>`; }).join('')}<div><b${ok?' style="color:var(--o)"':''}>${av}${av==='-'?'':u}</b><span>${k!=='score'?'평균':av==='-'?'급수':av>=80?'1급':av>=70?'2급':av>=60?'3급':'불합격'}${ok?' · 합격선':''}</span></div></div>`;
+  return `<div class="stat s5" style="margin-top:8px">${SUBJECTS.map(x=>{ const a=acc[x.id]; return `<div><b${k==='score'&&a.n&&a.score<70?' style="color:var(--x)"':''}>${a.n?a[k]+u:'-'}</b><span>${x.name}${a.n?` (${a.n}문제)`:''}</span></div>`; }).join('')}<div><b${ok?' style="color:var(--o)"':''}>${av}${av==='-'?'':u}</b><span>${k!=='score'?'평균':av==='-'?'급수':av>=80?'1급':av>=70?'2급':av>=60?'3급':'불합격'}${ok?' · 합격선':''}</span></div></div>`;
 }
 
 let timerId=null, startAt=0;
@@ -1243,7 +1234,7 @@ function markChoice(text, wrong){
 }
 function renderCard(){
   const s=session; if(!s) return renderToday();
-  const backBtn=s.hist.length?`<div class="btns" style="margin-top:10px"><button class="btn ghost small" data-undo>↶ 마지막 카드로 돌아가기</button></div>`:'';
+  const backBtn=s.hist.length?`<div class="btns" style="margin-top:10px"><button class="btn ghost small" data-undo>↶ 마지막 문제로 돌아가기</button></div>`:'';
   if(s.i>=s.q.length&&s.five){
     main.innerHTML=`<div class="card center"><div class="verdict ok">${s.q.length}문제 끝</div><p class="muted">${fmt(Math.floor((Date.now()-s.startAt)/1000))} 걸렸습니다.</p><div class="btns"><button class="btn n" id="more">▶ 5문제 더</button><button class="btn ghost" id="done">마치기</button></div>${backBtn}</div>`;
     main.querySelector('#more').onclick=()=>{ endSession(); startSession(buildQueue(true).q,true); };
@@ -1277,7 +1268,7 @@ function renderCard(){
       html+=`<div class="btns"><button class="btn n" data-p="Y">예</button><button class="btn g" data-p="N">아니오</button></div></div>`;
     }
   } else {
-    html+=`<div class="ask truth">${Q.ask?`<b>${esc(Q.ask)}</b>`:'이 문장은 <b>옳은 말인가요?</b>'}<span>${F.test?`${F.tag}: 이 카드 문장 그대로일 수도, 논점 자리가 반대인 문장(다른 회차 기출이나 바로잡은 문장)일 수도 있습니다 · 실전처럼 회색 칠 없이`:`${Q.ask?'발문이 무엇을 묻든 이 선지만 판단합니다':'발문이 옳은 것을 묻든 틀린 것을 묻든, 문장 자체가 맞는지만 봅니다'}${focusRange(c)?' · 회색 칠한 곳이 논점 자리':''}`}</span></div>
+    html+=`<div class="ask truth">${Q.ask?`<b>${esc(Q.ask)}</b>`:'이 문장은 <b>옳은 말인가요?</b>'}<span>${F.test?`${F.tag}: 원래 기출 문장 그대로일 수도, 논점 자리가 반대인 문장(다른 회차 기출이나 바로잡은 문장)일 수도 있습니다 · 실전처럼 회색 칠 없이`:`${Q.ask?'발문이 무엇을 묻든 이 선지만 판단합니다':'발문이 옳은 것을 묻든 틀린 것을 묻든, 문장 자체가 맞는지만 봅니다'}${focusRange(c)?' · 회색 칠한 곳이 논점 자리':''}`}</span></div>
     <div class="choice" id="choice">${c.n} ${s.phase==='ask'?(F.test?esc(F.flip?F.flip.text:c.text):shadeFocus(c)):(F.flip?F.flip.a:renderMarked(c))}</div>`;
     if(s.phase==='ask'){
       html+=`<div class="btns"><button class="btn o" data-p="O">O 옳은 말</button><button class="btn x" data-p="X">X 틀린 말</button></div>
@@ -1321,9 +1312,9 @@ function renderCard(){
     ${c.easy?`<div class="card easy"><b>쉬운 설명</b><div class="reason">${md(c.easy)}</div></div>`:''}
     <div class="card help ${s.confused?'':'hide'}" id="help">
       <b>괜찮습니다. PD 공부법대로 일단 넘어갑니다.</b>
-      <p class="muted" style="margin:4px 0 8px">이 카드는 '이해 안 된 카드'에 모였습니다. 내일 다시 나오고, 연속 기록은 0으로 돌아갑니다.</p>
+      <p class="muted" style="margin:4px 0 8px">이 문제는 '이해 안 된 문제'에 모였습니다. 내일 다시 나오고, 연속 기록은 0으로 돌아갑니다.</p>
       <div class="btns"><a class="btn n small" id="askClaude" target="_blank" rel="noopener" href="${claudeUrl(c,Q)}">Claude에게 쉽게 물어보기</a><button class="btn ghost small" id="copyQ">질문 복사</button></div>
-      <p class="muted" style="margin:8px 0 0;font-size:13px">현황 탭의 '이해 안 된 카드 목록 복사'를 Claude Code에 붙여 넣으면 쉬운 설명을 카드에 붙여 다시 올립니다.</p>
+      <p class="muted" style="margin:8px 0 0;font-size:13px">현황 탭 '이해 안 된 문제'의 목록 복사를 Claude Code에 붙여 넣으면 쉬운 설명을 그 문제에 붙여 다시 올립니다.</p>
       ${here('confused')?'<div class="btns" style="margin-top:8px"><button class="btn ghost small" data-undo>↶ 잘못 눌렀어요 · 이해했어요</button></div>':''}
     </div>
     <div class="card">
@@ -1394,7 +1385,7 @@ function ansLabel(c,ox){
 }
 function askText(c,Q){
   const pas=(Q.passage||[]).join(' / ').slice(0,1200);
-  return `한국사능력검정시험 심화 기출을 공부하는데 아래 해설을 봐도 이해가 안 돼.\n중학생도 알아듣게 쉬운 말로 5줄 안에 설명해 줘. 역사 용어는 괄호로 풀어 줘. 마지막 줄에 외울 한 문장을 줘.\n\n[문제] ${roundName(Q.round)} ${Q.no}번: ${Q.question}\n${pas?'[조건·보기] '+pas+'\n':''}${c.mode==='member'&&Q.cond?'[카드 물음] '+Q.cond+'\n':''}[카드] ${c.n} ${c.mode==='calc'?'':c.text}\n[정답] ${ansLabel(c)}\n[해설] ${plain(c.reason)}${c.law?'\n[근거] '+c.law:''}${c.jo?'\n[조문] '+c.jo:''}${Q.calc?'\n[풀이] '+Q.calc:''}`;
+  return `한국사능력검정시험 심화 기출을 공부하는데 아래 해설을 봐도 이해가 안 돼.\n중학생도 알아듣게 쉬운 말로 5줄 안에 설명해 줘. 역사 용어는 괄호로 풀어 줘. 마지막 줄에 외울 한 문장을 줘.\n\n[문제] ${roundName(Q.round)} ${Q.no}번: ${Q.question}\n${pas?'[조건·보기] '+pas+'\n':''}${c.mode==='member'&&Q.cond?'[이 문제의 물음] '+Q.cond+'\n':''}[선지] ${c.n} ${c.mode==='calc'?'':c.text}\n[정답] ${ansLabel(c)}\n[해설] ${plain(c.reason)}${c.law?'\n[근거] '+c.law:''}${c.jo?'\n[조문] '+c.jo:''}${Q.calc?'\n[풀이] '+Q.calc:''}`;
 }
 function claudeUrl(c,Q){ return 'https://claude.ai/new?q='+encodeURIComponent(askText(c,Q)); }
 function copyText(t){ try{ navigator.clipboard.writeText(t).then(()=>alert('복사했습니다. Claude 앱에 붙여 넣으세요.'),()=>fallbackCopy(t)); }catch(e){ fallbackCopy(t); } }
@@ -1485,9 +1476,9 @@ function streakHtml(res){
     del:['ok',`✂ 지웠습니다 · 서로 다른 날 ${N}번 연속 맞힘`],
     up:['up',`${res.first?'처음 보는데 맞혔습니다 · ':''}지우기까지 ${dots(res.n)} ${res.n}/${N} · 내일 이후 또 맞히면 ${res.n+1===N?'저절로 지워집니다':`${res.n+1}/${N}`}`],
     wait:['',`지우기까지 ${dots(res.n)} ${res.n}/${N} · 오늘은 이미 셌습니다 · 내일부터 또 셉니다`],
-    miss:['',res.first?'처음 보는 카드는 틀려도 됩니다 · 해설을 읽고 다음에 맞히면 됩니다':res.prev?'헷갈리던 카드를 시험 전에 찾았습니다 · 곧 다시 나옵니다':'시험 전에 찾아낸 카드입니다 · 곧 다시 나옵니다'],
-    audit:['ok','지운 카드 검사 통과 · 그대로 지워 둡니다'],
-    revive:['','잊혀 가던 카드를 시험 전에 찾았습니다 · 다시 지울 때까지 나옵니다'],
+    miss:['',res.first?'처음 보는 문제는 틀려도 됩니다 · 해설을 읽고 다음에 맞히면 됩니다':res.prev?'헷갈리던 문제를 시험 전에 찾았습니다 · 곧 다시 나옵니다':'시험 전에 찾아낸 문제입니다 · 곧 다시 나옵니다'],
+    audit:['ok','지운 문제 검사 통과 · 그대로 지워 둡니다'],
+    revive:['','잊혀 가던 문제를 시험 전에 찾았습니다 · 다시 지울 때까지 나옵니다'],
     kept:['up',`↩ 지우지 않고 남겼습니다 · 0/${N}부터 다시, 내일 또 나옵니다`],
   }[res.r];
   return `<div class="streak ${m[0]}">${m[1]}</div>`;
@@ -1501,7 +1492,7 @@ function streakHtml(res){
 function willDelete(st){ return st.st===1&&st.k.length===STREAK_N-1&&Date.now()>=readyAt(st); }
 function testForm(c,st){
   const audit=st.st===2, f=audit||willDelete(st)?flipOf(c):null;
-  return {tag:audit?'지운 카드 검사':f?'지우기 시험':'', test:!!f, flip:f&&Math.random()<0.5?f:null};
+  return {tag:audit?'지운 문제 검사':f?'지우기 시험':'', test:!!f, flip:f&&Math.random()<0.5?f:null};
 }
 function edPlain(t,ed){ let b='', last=0; for(const [p,f,to] of ed){ b+=t.slice(last,p)+(to||''); last=p+f.length; } return (b+t.slice(last)).replace(/ {2,}/g,' ').replace(/ +([,.])/g,'$1').trim(); }
 // 이 카드 원래 기출 문장을 칠한 글(틀린 말은 바꿔친 말에 줄, 옳은 말은 형광펜 자리)
@@ -1522,10 +1513,10 @@ function flipOf(c){
   return null;
 }
 function flipNote(c,F){
-  const f=F.flip, og=`<div class="og">이 카드의 기출 문장(${c.ox==='O'?'옳은 말':'틀린 말'}): ${origHtml(c)}</div>`;
-  if(!f) return `<div class="flipnote"><b>${F.tag} · 이번엔 이 카드의 기출 문장 그대로였습니다</b></div>`;
+  const f=F.flip, og=`<div class="og">이 문제의 기출 문장(${c.ox==='O'?'옳은 말':'틀린 말'}): ${origHtml(c)}</div>`;
+  if(!f) return `<div class="flipnote"><b>${F.tag} · 이번엔 이 문제의 기출 문장 그대로였습니다</b></div>`;
   if(f.real) return `<div class="flipnote"><b>${F.tag} · 이번 문장은 ${f.real}에 실제로 나온 기출입니다(정답 ${f.ox})</b>${f.fix?`<div class="fix">바로잡기: ${f.fix}</div>`:''}${f.why?`<div class="wy2">${md(f.why)}</div>`:''}${og}</div>`;
-  return `<div class="flipnote"><b>${F.tag} · 이 카드의 틀린 기출 문장을 바로잡은 옳은 문장이었습니다</b>${og}</div>`;
+  return `<div class="flipnote"><b>${F.tag} · 이 문제의 틀린 기출 문장을 바로잡은 옳은 문장이었습니다</b>${og}</div>`;
 }
 
 /* ===== 논점 ===== */
@@ -1536,7 +1527,7 @@ function renderConcepts(){
   let html=`<div class="card"><b>논점별 보기</b><p class="muted" style="margin:4px 0">A급 = ${gradeTxt('A')}, B급 = ${gradeTxt('B')}, C급 = ${gradeTxt('C')}인 논점. 눌러서 그 논점만 돌릴 수 있습니다.</p></div><div class="list">`;
   for(const [k,g] of arr){
     const del=g.cards.filter(c=>cardState(c.id).st===2).length;
-    html+=`<button data-k="${esc(k)}"><span class="tag ${g.grade}">${g.grade}</span>${esc(g.name)} <span class="muted">(${SUBJ[g.subj]||g.subj})</span><div class="meta">카드 ${g.cards.length}장 · 지움 ${del}장</div></button>`;
+    html+=`<button data-k="${esc(k)}"><span class="tag ${g.grade}">${g.grade}</span>${esc(g.name)} <span class="muted">(${SUBJ[g.subj]||g.subj})</span><div class="meta">문제 ${g.cards.length}개 · 지움 ${del}개</div></button>`;
   }
   main.innerHTML=html+'</div>';
   main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const g=groups[b.dataset.k]; const q=g.cards.filter(c=>cardState(c.id).st!==2); if(!q.length){ alert('이 논점은 다 지웠습니다.'); return; } view='today'; document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==='today')); startSession(q); });
@@ -1549,7 +1540,7 @@ const examMin=n=>Math.round(n*1.6); // 50문항 80분
 function renderExam(){
   if(exam) return renderExamPaper();
   const RS={}; for(const q of Object.values(D.questions)){ if(!+q.round) continue; const o=RS[q.subject]||(RS[q.subject]={}); o[+q.round]=(o[+q.round]||0)+1; }
-  let html=`<div class="card"><b>실전처럼 풀기</b><p class="muted" style="margin:4px 0">시험지 한 장(50문항)을 80분 재고 풉니다. 끝나면 배점대로 채점하고, 틀린 문항의 선지 카드는 지웠더라도 되살아납니다.</p>
+  let html=`<div class="card"><b>실전처럼 풀기</b><p class="muted" style="margin:4px 0">시험지 한 장(50문항)을 80분 재고 풉니다. 끝나면 배점대로 채점하고, 틀린 문항에서 나온 문제는 지웠더라도 되살아납니다.</p>
     <p class="muted" style="margin:4px 0 0;font-size:13px">국사편찬위원회가 공개한 한국사능력검정시험 심화 문제와 정답입니다. 80점 이상 1급, 70점 이상 2급.</p></div>`;
   for(const x of SUBJECTS){ const o=RS[x.id]||{}, rs=Object.keys(o).map(Number).sort((a,b)=>rExam(a)-rExam(b)||b-a); if(!rs.length) continue;
     html+=`<div class="oth">${x.full}</div><div class="list" style="margin-top:8px">${rs.map(r=>{ const e=S.exam[r+x.id]; return `<button data-r="${r}" data-s="${x.id}">${roundName(r)} ${x.name} <span class="muted">· ${o[r]}문항 ${examMin(o[r])}분 ${e?`· 지난 점수 ${e.score}점 (${e.date})`:''}</span></button>`; }).join('')}</div>`; }
@@ -1593,35 +1584,35 @@ function renderStats(){
   const acc=accuracy();
   const days=Object.entries(allDaily()).sort().slice(-14);
   const byGrade={}; for(const c of D.cards){ const g=D.questions[c.q].grade; byGrade[g]=byGrade[g]||{t:0,d:0}; byGrade[g].t++; if(cardState(c.id).st===2) byGrade[g].d++; }
-  main.innerHTML=`<div class="card"><b>카드 현황</b>
-    <div class="stat"><div><b>${fresh}</b><span>안 본 카드</span></div><div><b>${learn}</b><span>배우는 중</span></div><div><b>${del}</b><span>지움</span></div></div>
-    <p class="muted">전체 ${total.toLocaleString()}장: ${dataLine()}</p>
+  main.innerHTML=`<div class="card"><b>문제 현황</b>
+    <div class="stat"><div><b>${fresh}</b><span>안 푼 문제</span></div><div><b>${learn}</b><span>배우는 중</span></div><div><b>${del}</b><span>지움</span></div></div>
+    <p class="muted">전체 ${total.toLocaleString()}개: ${dataLine()}</p>
     ${['A','B','C'].map(g=>byGrade[g]?`<div class="row"><span><span class="tag ${g}">${g}급</span></span><span class="muted">${byGrade[g].d} / ${byGrade[g].t} 지움</span></div>`:'').join('')}
-    ${del?`<div class="btns" style="margin-top:10px"><button class="btn n small" id="delRun">지운 카드 ${del}장 다시 점검</button></div>
-    <p class="muted" style="font-size:13px;margin:6px 0 0">답만 외워서 지워진 카드를 거릅니다. 카드 문장 그대로이거나, 논점 자리가 반대인 다른 회차 기출·바로잡은 문장으로 나오고, 틀리면 되살아납니다. 아무 때나 '그만'을 눌러도 됩니다.</p>`:''}
+    ${del?`<div class="btns" style="margin-top:10px"><button class="btn n small" id="delRun">지운 문제 ${del}개 다시 점검</button></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">답만 외워서 지워진 문제를 거릅니다. 원래 기출 문장 그대로이거나, 논점 자리가 반대인 다른 회차 기출·바로잡은 문장으로 나오고, 틀리면 되살아납니다. 아무 때나 '그만'을 눌러도 됩니다.</p>`:''}
   </div>
-  <div class="card"><b>판단 정확도</b> <span class="muted">(과목마다 최근 120장)</span>${scoreHtml(acc,'acc')}
-  <p class="muted">복습 카드까지 섞인 비율입니다. 같은 카드를 여러 번 보면서 오릅니다.</p></div>
-  <div class="card"><b>이해 안 된 카드</b> <span class="muted">${Object.keys(S.confused).length}장</span>
+  <div class="card"><b>판단 정확도</b> <span class="muted">(과목마다 최근 120문제)</span>${scoreHtml(acc,'acc')}
+  <p class="muted">복습 문제까지 섞인 비율입니다. 같은 문제를 여러 번 풀면서 오릅니다.</p></div>
+  <div class="card"><b>이해 안 된 문제</b> <span class="muted">${Object.keys(S.confused).length}개</span>
     ${Object.keys(S.confused).length?`<div style="margin:6px 0;font-size:14px">${Object.keys(S.confused).map(id=>{ const c=D.cards.find(x=>x.id===id); if(!c) return ''; const Q=D.questions[c.q]; return `<div class="row" style="padding:3px 0;border-bottom:1px solid var(--line)"><span>${qLabel(Q)} ${c.n} ${esc((c.mode==='calc'?Q.question:c.text).slice(0,28))}…</span></div>`; }).join('')}</div>
-    <div class="btns"><button class="btn n small" id="cfRun">이 카드만 다시 보기</button><button class="btn ghost small" id="cfCopy">목록 복사</button></div>
+    <div class="btns"><button class="btn n small" id="cfRun">이 문제만 다시 보기</button><button class="btn ghost small" id="cfCopy">목록 복사</button></div>
     <div class="btns" style="margin-top:8px"><button class="btn ghost small" id="cfClear">목록 비우기</button></div>
-    <p class="muted" style="font-size:13px;margin:6px 0 0">'목록 복사'를 Claude Code에 붙여 넣으면 그 카드에 쉬운 설명을 붙여 다시 올립니다.</p>`:'<p class="muted">아직 없음. 카드 뒷면의 🤔 버튼을 누르면 여기 모입니다.</p>'}
+    <p class="muted" style="font-size:13px;margin:6px 0 0">'목록 복사'를 Claude Code에 붙여 넣으면 그 문제에 쉬운 설명을 붙여 다시 올립니다.</p>`:'<p class="muted">아직 없음. 답한 뒤 나오는 🤔 버튼을 누르면 여기 모입니다.</p>'}
   </div>
   <div class="card"><b>최근 14일</b>${days.length?days.map(([d,v])=>`<div class="row" style="font-size:14px"><span>${d}</span><span class="muted">새 ${v.new} · 복습 ${v.rev} · ${Math.round(v.sec/60)}분</span></div>`).join(''):'<p class="muted">아직 기록 없음</p>'}</div>
   <div class="card"><b>실전 점수</b>${Object.keys(S.exam).length?Object.entries(S.exam).map(([k,v])=>`<div class="row" style="font-size:14px"><span>${k.replace(/^(\d+)([a-z]+)$/,(m,r,x)=>`${roundName(r)} ${SUBJ[x]||x}`)}</span><span>${v.score}점 (${v.date})</span></div>`).join(''):'<p class="muted">아직 없음</p>'}</div>`;
   const dr=main.querySelector('#delRun'); if(dr) dr.onclick=()=>{ const q=D.cards.filter(c=>cardState(c.id).st===2); shuffle(q); view='today'; document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==='today')); startSession(q); };
   const ids=Object.keys(S.confused);
   const r1=main.querySelector('#cfRun'); if(r1) r1.onclick=()=>{ const q=D.cards.filter(c=>ids.includes(c.id)); view='today'; document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v==='today')); startSession(q); };
-  const r2=main.querySelector('#cfCopy'); if(r2) r2.onclick=()=>{ copyText('기출지우개 : 2027 한능검 심화 이해 안 된 카드 '+ids.length+'장 (쉬운 설명을 붙여 줘)\n'+ids.map(id=>{ const c=D.cards.find(x=>x.id===id); if(!c) return id; const Q=D.questions[c.q]; return `${id} | ${qLabel(Q)} ${c.n} | ${(c.mode==='calc'?Q.question:c.text).slice(0,60)}`; }).join('\n')); };
-  const r3=main.querySelector('#cfClear'); if(r3) r3.onclick=()=>{ if(confirm('이해 안 된 카드 목록을 비울까요? 카드 자체는 그대로입니다.')){ S.confused={}; save(); renderStats(); } };
+  const r2=main.querySelector('#cfCopy'); if(r2) r2.onclick=()=>{ copyText('기출지우개 : 2027 한능검 심화 이해 안 된 문제 '+ids.length+'개 (쉬운 설명을 붙여 줘)\n'+ids.map(id=>{ const c=D.cards.find(x=>x.id===id); if(!c) return id; const Q=D.questions[c.q]; return `${id} | ${qLabel(Q)} ${c.n} | ${(c.mode==='calc'?Q.question:c.text).slice(0,60)}`; }).join('\n')); };
+  const r3=main.querySelector('#cfClear'); if(r3) r3.onclick=()=>{ if(confirm('이해 안 된 문제 목록을 비울까요? 문제 자체는 그대로입니다.')){ S.confused={}; save(); renderStats(); } };
 }
 
 // 들어 있는 카드: 과목마다 회차 범위와 장 수
 function dataLine(){
   const by={};
   for(const c of D.cards){ const Q=D.questions[c.q]; const o=by[Q.subject]||(by[Q.subject]={n:0,r:new Set()}); if(!+Q.round){ o.p=(o.p||0)+1; continue; } o.n++; o.r.add(+Q.round); }
-  const L=SUBJECTS.filter(x=>by[x.id]).map(x=>{ const ys=[...by[x.id].r].map(rYear); return `제${Math.min(...ys)}~${Math.max(...ys)}회 시험지 ${by[x.id].r.size}장 카드 ${by[x.id].n.toLocaleString()}장${by[x.id].p?` + 연표·지역 연습 ${by[x.id].p}장`:''}`; });
+  const L=SUBJECTS.filter(x=>by[x.id]).map(x=>{ const ys=[...by[x.id].r].map(rYear); return `제${Math.min(...ys)}~${Math.max(...ys)}회 시험지 ${by[x.id].r.size}회분 문제 ${by[x.id].n.toLocaleString()}개${by[x.id].p?` + 연표·지역 연습 ${by[x.id].p}개`:''}`; });
   const none=SUBJECTS.filter(x=>!by[x.id]).map(x=>x.name);
   return L.join(' · ')+(none.length?` (${none.join('·')}는 만드는 중)`:'');
 }
@@ -1632,7 +1623,7 @@ function dataLine(){
 function renderMore(){
   main.innerHTML=`<div class="card"><b>자료</b><p class="muted" style="margin:4px 0 0">매일 할 것은 '오늘' 하나입니다. 여기는 필요할 때 찾아보는 곳입니다.</p></div>
   <div class="list">
-    <button data-go="concepts">☰ 논점 <div class="meta">논점 하나만 골라 카드 돌리기</div></button>
+    <button data-go="concepts">☰ 논점 <div class="meta">논점 하나만 골라 문제 풀기</div></button>
     <button data-go="exam">✎ 실전 <div class="meta">한 회차(50문항)를 80분 재고 풀기</div></button>
   </div>`;
   main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goView(b.dataset.go));
@@ -1660,18 +1651,18 @@ function renderSettings(){
     ${origToken()?`<div class="btns" style="margin:4px 0 8px"><button class="btn ghost small" id="syOrig">공인중개사 앱에 넣은 토큰 쓰기</button></div><p class="muted" style="margin:0 0 6px;font-size:13px">이 기기의 공인중개사 앱(기출지우개 : 공인중개사 2027)에 연결한 토큰을 칸에 넣습니다. 같은 토큰이어도 이 앱 기록은 다른 파일(jiugaehk-sync.json)에 따로 저장돼 공인중개사 앱 기록과 섞이지 않습니다.</p>`:''}
     <input class="tok" id="syTok" type="password" placeholder="ghp_로 시작하는 토큰" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="btns" style="margin-top:8px"><button class="btn n small" id="syGo">연결</button></div>
-    <p class="muted" style="margin:8px 0 0;font-size:13px">다른 기기에서 이미 올린 기록이 있으면 이 기기 기록과 카드마다 더 최근 것을 골라 합칩니다. 어느 쪽 기록도 버리지 않습니다.</p></div>`}
+    <p class="muted" style="margin:8px 0 0;font-size:13px">다른 기기에서 이미 올린 기록이 있으면 이 기기 기록과 문제마다 더 최근 것을 골라 합칩니다. 어느 쪽 기록도 버리지 않습니다.</p></div>`}
   <div class="card"><b>진행 상태 옮기기 (손으로)</b><p class="muted" style="margin:4px 0">동기화를 안 쓸 때의 예비 방법입니다. 아래 글을 복사해 다른 기기에서 붙여 넣으면 그 기기 기록이 이것으로 바뀝니다${SY.token?'(동기화 중이면 다른 기기 기록도 모두 이것으로 바뀝니다)':''}.</p>
     <textarea id="dump" readonly>${esc(JSON.stringify(S))}</textarea>
     <div class="btns" style="margin-top:8px"><button class="btn ghost small" id="copy">복사</button><button class="btn ghost small" id="paste">붙여넣어 불러오기</button></div></div>
   <div class="card"><b>하루 시간</b><div class="btns" style="margin-top:8px">${[15,30,45,60].map(m=>`<button class="btn ${S.minutes===m?'n':'ghost'} small" data-m="${m}">${m}분</button>`).join('')}</div></div>
   <div class="card"><b>처음부터</b><p class="muted">모든 기록을 지웁니다. 되돌릴 수 없습니다.${SY.token?' 동기화 중이라 다른 기기 기록도 함께 지워집니다.':''}</p><div class="btns"><button class="btn x small" id="reset">기록 전부 지우기</button></div></div>
-  <div class="card muted" style="font-size:13px">문제: 한국사능력검정시험 심화 제72~81회(2024-10~2026-11, 국사편찬위원회 공개 문제·정답). 26-12-21 공식 누리집이 이전 공사 중이라 다른 곳에 공개된 사본으로 먼저 만들었고, 누리집이 열리면(12-28) 공식 파일과 맞대 봅니다. 해설은 직접 작성했습니다. 카드 ${D.cards.length.toLocaleString()}장.</div>`;
+  <div class="card muted" style="font-size:13px">문제: 한국사능력검정시험 심화 제72~81회(2024-10~2026-11, 국사편찬위원회 공개 문제·정답). 26-12-21 공식 누리집이 이전 공사 중이라 다른 곳에 공개된 사본으로 먼저 만들었고, 누리집이 열리면(12-28) 공식 파일과 맞대 봅니다. 해설은 직접 작성했습니다. 문제 ${D.cards.length.toLocaleString()}개.</div>`;
   main.querySelector('#copy').onclick=()=>{ const ta=main.querySelector('#dump'); ta.select(); try{ navigator.clipboard.writeText(ta.value); alert('복사했습니다'); }catch(e){ document.execCommand('copy'); } };
   main.querySelector('#paste').onclick=()=>{ const v=prompt('복사해 둔 글을 붙여 넣으세요'); if(!v) return; try{ const o=JSON.parse(v); if(!o.cards) throw 0; S=o; S._epoch=Date.now(); normalize(); SNAP=units(S); save(); syncNow(); alert('불러왔습니다'); render(); }catch(e){ alert('형식이 맞지 않습니다'); } };
   main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.minutes=+b.dataset.m; save(); renderSettings(); });
   main.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ try{ if(b.dataset.th==='auto') localStorage.removeItem('jiugaehk-theme'); else localStorage.setItem('jiugaehk-theme',b.dataset.th); }catch(e){} applyTheme(); renderSettings(); });
-  main.querySelector('#reset').onclick=()=>{ if(confirm('정말 전부 지울까요?')&&confirm('한 번 더: 모든 카드 기록이 사라집니다.')){ S={cards:{},log:[],exam:{},minutes:60,daily:{},_epoch:Date.now(),_ts:{}}; normalize(); SNAP=units(S); save(); syncNow(); render(); } };
+  main.querySelector('#reset').onclick=()=>{ if(confirm('정말 전부 지울까요?')&&confirm('한 번 더: 모든 풀이 기록이 사라집니다.')){ S={cards:{},log:[],exam:{},minutes:60,daily:{},_epoch:Date.now(),_ts:{}}; normalize(); SNAP=units(S); save(); syncNow(); render(); } };
   const q=s=>main.querySelector(s);
   if(q('#syGo')) q('#syGo').onclick=async()=>{
     const tok=q('#syTok').value.trim(); if(!tok){ alert('토큰을 붙여 넣으세요'); return; }
@@ -1698,7 +1689,7 @@ function migrate(){
   if(D.version&&S.dataver!==D.version){ (D.reset||[]).forEach(restart); }
   for(const [id,st] of Object.entries(S.cards)){ const c=byId[id]; if(c&&st.a&&st.a!==c.mode+':'+c.ox) restart(id); }
   if(D.version) S.dataver=D.version;
-  if(n){ S.notice=`카드 ${n}장의 질문 방식이나 정답이 바뀌어 그 카드만 기록을 다시 시작합니다.`; }
+  if(n){ S.notice=`문제 ${n}개의 질문 방식이나 정답이 바뀌어 그 문제만 기록을 다시 시작합니다.`; }
   save();
 }
 // 카드 자료가 커져(11-01, 2차 포함 7.8MB·압축 1.6MB) 열 때마다 새로 받지 않는다. 판 번호(cards.ver, 몇 바이트)만 새로 받아
@@ -1717,7 +1708,7 @@ function loadCards(){
     return d;
   });
 }
-loadCards().then(d=>{ D=d; for(const [k,q] of Object.entries(D.questions)) q.id=k; migrate(); render(); if(window.splashReady) splashReady(); syncUI(); syncNow(); }).catch(e=>{ main.innerHTML='<div class="card">카드 자료(cards.json)를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; if(window.splashReady) splashReady(); });
+loadCards().then(d=>{ D=d; for(const [k,q] of Object.entries(D.questions)) q.id=k; migrate(); render(); if(window.splashReady) splashReady(); syncUI(); syncNow(); }).catch(e=>{ main.innerHTML='<div class="card">문제 자료(cards.json)를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; if(window.splashReady) splashReady(); });
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
